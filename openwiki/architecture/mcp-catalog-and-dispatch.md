@@ -52,7 +52,7 @@ An unknown operation key passes this check and is refused later by the invoke la
 
 `src/untrusted.ts` has zero imports and is applied only in the projection layer. SDK methods keep returning raw values.
 
-- `wrapUntrusted` wraps a string in `<untrusted_content>...</untrusted_content>`. It first neutralises literal open and close tags inside the text with a literal backslash-u spelling (`<...`), so a value cannot forge the boundary. It returns `undefined` (leave alone) for non-strings, the empty string and the `[REDACTED]` marker. An exactly wrapped value is returned as is, so wrapping is idempotent.
+- `wrapUntrusted` wraps a string in `<untrusted_content>...</untrusted_content>`. It first neutralises literal open and close tags inside the text with a literal (not interpreted) escaped spelling: `<` becomes a backslash followed by `u003C`, `>` becomes a backslash followed by `u003E`, and the `/` of the close tag becomes a backslash followed by `/`, so a value cannot forge the boundary. It returns `undefined` (leave alone) for non-strings, the empty string and the `[REDACTED]` marker. An exactly wrapped value is returned as is, so wrapping is idempotent.
 - `markUntrusted` wraps named fields of one plain record and returns a copy. `deepMarkUntrusted` does this recursively through arrays and plain objects, for paged envelopes and dry-run envelopes that echo a body.
 - `stripUntrustedWrapper` and `stripUntrustedDeep` remove one exact outer wrapper from strings, for echoed values on writes and filter arguments, and leave the inner text untouched.
 - The module never truncates. The caller truncates before wrapping.
