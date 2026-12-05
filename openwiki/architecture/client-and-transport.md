@@ -60,7 +60,7 @@ These are in `src/guards.ts`. The path guards run before a request is built; `cr
 
 - `pathId(value, name)` accepts only a safe positive integer and returns its decimal string.
 - `pathToken(value, name)` accepts only `[A-Za-z0-9_-]+`.
-- `assertSafeRequestPath` accepts only a plain relative path. It rejects backslashes, `?`, `#`, control characters, and empty, `.` or `..` segments. It checks the path as given and after each round of percent-decoding, and refuses if any form is unsafe, the decoding fails, or the path is still changing after four rounds. Query parameters belong in `query`.
+- `assertSafeRequestPath` accepts only a plain relative path. It rejects backslashes, `?`, `#`, control characters, and empty, `.` or `..` segments. It checks the path as given and then up to three percent-decoded forms (four checks in all), and refuses if any form is unsafe, the decoding fails, or the path is still changing after the fourth check. Query parameters belong in `query`.
 - `credentialShapeProblem({ baseUrl, token })` returns a value-free message, or `null` when usable. It requires a non-empty absolute `http(s)` `baseUrl` and a non-empty `token`. It rejects a token with leading or trailing whitespace, surrounding single or double quotes, or a carriage return. This catches quote-preserving env loaders. The message names the field and the artifact, never the value.
 - `isKimaiError` narrows to `ApiError` and so covers every subclass.
 
