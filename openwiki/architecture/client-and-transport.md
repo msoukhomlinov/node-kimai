@@ -5,13 +5,17 @@ description: How ApiClient is constructed, how FetchTransport builds and sends r
 tags: [client, transport, timeout, guards]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-17T00:59:56.546Z
+    at: 2026-12-08T16:10:40.660Z
 sources:
   - id: openwiki-source-70e4b2761b73c09c7ad31136
     resource: repo://src/client.ts
   - id: openwiki-source-6a3b5e8588b45fe998d20819
     resource: repo://src/guards.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-17T00:59:56.546Z" }
+  - id: openwiki-source-8fc2b10885bee9150de23568
+    resource: repo://test/client-timeout.test.ts
+  - id: openwiki-source-3b3e65ea94b888a663396891
+    resource: repo://test/request-paths.test.ts
+generated: { by: "openwiki/0.9.0", at: "2026-12-08T16:10:40.660Z" }
 ---
 
 # ApiClient and Transport
@@ -26,6 +30,32 @@ generated: { by: "openwiki/0.9.0", at: "2026-11-17T00:59:56.546Z" }
 - With no `timeoutMs`, requests have no deadline.
 
 Every verb calls `assertSafeRequestPath` first, then hands the transport a `TransportRequest` with method, path, query and a composed `signal`. `get` also passes `responseType`, and the other verbs pass `body`. `delete` returns `void`.
+
+```mermaid
+sequenceDiagram
+    participant RC as Resource client
+    participant AC as ApiClient verb
+    participant FT as FetchTransport
+    participant K as Kimai instance
+
+    RC->>AC: verb(path, options)
+    AC->>AC: assertSafeRequestPath(path)
+    AC->>AC: composeSignal (deadline + caller signal)
+    AC->>FT: TransportRequest
+    FT->>FT: assertSafeRequestPath again, build URL, query, headers, body
+    FT->>K: fetch with the composed signal
+    alt no response (abort or network failure)
+        FT-->>AC: typed ApiError (timeout or network)
+    else non-2xx response
+        FT-->>AC: createApiError with correlationId and retryAfter
+    else 204 or 205
+        FT-->>AC: undefined
+    else success body
+        FT-->>AC: parsed value per responseType
+    end
+```
+
+The request lifecycle from a resource-client verb to the typed error or value (guards run twice: once in the verb, once at the transport).
 
 ## FetchTransport
 
@@ -45,14 +75,26 @@ Every verb calls `assertSafeRequestPath` first, then hands the transport a `Tran
 
 ## Timeouts and abort composition
 
-`composeSignal` picks the effective deadline. A per-request `timeoutMs` replaces the constructor value, and an invalid per-request value throws `KimaiConfigError` before any wire activity. The result depends on which inputs are present:
+`composeSignal` picks the effective deadline. The constructor `timeoutMs` is the shared default; a per-request `timeoutMs` replaces it for that one request (per-request wins), and an invalid per-request value throws `KimaiConfigError` before any wire activity. The result depends on which inputs are present:
 
 - No deadline and no signal: no signal is passed.
 - Caller signal only: passed through untouched.
 - Deadline only: a bare `AbortSignal.timeout`.
-- Both: one composed `AbortController` that aborts on the earliest input. The deadline abort carries an explicit `TimeoutError` reason, so it classifies as a timeout even on runtimes where `AbortSignal.timeout` leaves the reason unset.
+- Both: one composed `AbortController` that aborts on the earliest input. The deadline abort carries an explicit `TimeoutError` reason, so it classifies as a timeout even on runtimes where `AbortSignal.timeout` leaves the reason unset. A caller abort forwards the caller's own reason, which never carries that `TimeoutError` classification.
 
-`transportFailure` converts an abort into a `timeout` error with code `TIMEOUT`. A deadline reason gives the "timed out" message, and any other reason gives the "aborted" message. A rejection with no aborted signal becomes a `network` error with code `NETWORK`, with the original error under `data`. The body-reading phase is guarded the same way, so a mid-body abort is also a typed timeout. Other body-consumption failures pass through unchanged. The error fields are owned by [errors.md](errors.md).
+```mermaid
+flowchart TD
+    S["composeSignal per-request options"] --> A{"deadline set and caller signal set?"}
+    A -- "no deadline, no signal" --> N["return undefined, no signal reaches fetch"]
+    A -- "caller signal only" --> C["pass the caller signal through untouched"]
+    A -- "deadline only" --> T["bare AbortSignal.timeout"]
+    A -- "both" --> O["composed AbortController, aborts on the earliest input"]
+    O --> R["deadline abort carries an explicit TimeoutError reason"]
+```
+
+The deadline-versus-caller-signal branches of `composeSignal` (per-request options decide which signal shape the transport receives).
+
+`transportFailure` converts an abort into a `timeout` error with code `TIMEOUT`. A deadline reason gives the "timed out" message, and any other reason gives the "aborted" message. A rejection with no aborted signal becomes a `network` error with code `NETWORK`, with the original error under `data` and the innermost cause message in the error text. The body-reading phase is guarded the same way, so a mid-body abort is also a typed timeout. Other body-consumption failures pass through unchanged. The error fields are owned by [errors.md](errors.md).
 
 ## Request-path and credential guards
 
@@ -65,3 +107,9 @@ These are in `src/guards.ts`. The path guards run before a request is built; `cr
 - `isKimaiError` narrows to `ApiError` and so covers every subclass.
 
 `pathId`, `pathToken` and `assertSafeRequestPath` throw `KimaiConfigError` with a message stating that no request was issued. `credentialShapeProblem` returns a message and does not throw.
+
+## Tests
+
+- `test/client-timeout.test.ts` covers the wire seam for issue #7: deadline expiry, external abort, mid-body abort, and network failure all produce the typed `ApiError`; the no-timeout default calls `fetch` with no signal; and `composeSignal` is exercised through a custom transport (identity pass-through, combined controller, and the `TimeoutError`-versus-caller-reason distinction).
+- `test/client.test.ts` covers URL construction, query encoding (arrays, skipped `null`/`undefined`), header defaults and overrides, `GET`/`DELETE` bodies moved to query parameters, 204/205 handling, and success-body parsing.
+- `test/request-paths.test.ts` proves the guards run before any transport call: malformed ids reject with `KimaiConfigError` for representative resource-client methods and `invokeOperation`, and `FetchTransport` rejects malformed paths without calling `fetch`. It also pins URL building for base sub-paths with trailing-slash variants.

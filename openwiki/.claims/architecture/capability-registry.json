@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6de0ead97e4792f5ed5f7943f2ee1f214b0445fa39a2cbaf72ab17ba21ccd107",
+  "pageVersion": "sha256:906cac1d97a54859dbc3dd043bdb5018d482fa2c69a9ced125aa838a1669ff21",
   "claims": [
     {
       "id": "claim_864981a034664d2bb08c84e377d2a429",
@@ -37,16 +37,6 @@
       ]
     },
     {
-      "id": "claim_a99a733d387c4b459adf8c370ebeda95",
-      "statement": "The negative-fixture script runs the gate against a drifted plan fixture and a registry copy with a flipped dryRun, and fails if the gate does not fail.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/check-negative-fixture.mjs#L1-L30",
-          "version": "repo-lines-v1:sha256:1f22a19eab36be2ad666b577bc56e64922dc14aad1ef5b1380f2b5dd6194f892:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTQ2YTc5MzA1YjJmY2FlZjkwYzgxZGE0OGYyODYzMjVhMWVlMmNmZmU3OWVmOTQwYTE0NzQ5MzJlYjMyMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZmJjY2M5ZjQ5MzgyYzZkOWNiNTc0YzA4ZWQ2Zjg2YTZmYWVlZjlmZDk5M2YwYjI0YTUxYzJkOTNmMzFmZjkifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_975be121c11a40e08f84d724940504c6",
       "statement": "The generator renders src/capabilities.ts, writes capabilities.json group sections and writes capabilities.schema.json; the render helpers are exported so the check can re-render without rebuilding.",
       "evidence": [
@@ -59,10 +49,174 @@
           "version": "repo-lines-v1:sha256:73e2d022e20c0a8865362a3400894c7f177e9440049ec95f31324f2e37a38695:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTE2ZDA0MTA2Y2NiNGQ0NGI5NDNiZmFhZjU4MjUyMzYwN2M3NmQ4ZTNlODM2M2QyNjEyZjY1YzM4ZTE1M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YTc3NzYwYjI4MTk4MDE4ODBlYjQwNDczMjExZWY4N2JmYjFiZjgwNjBlY2Y5MTQ3NGEyYjQwNGU3MDE5OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5OTQ0NmRmMzQ5ODczOTA0OGJiMTA5ZWI5OTliZjA0OTE2OTlkMjk4ZmQxNGM0ZmZkMmZkNmZhZmUzNTYwM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4NThjOTI1NWJlOTgzOTkwYzAwYTBkNzQ0NzNjY2QwYWQ5NDRmOTgzMzFkMjE1NmYxYmNhOTFhZjllMjUzYTEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_41086beb840d4822a59388aef497335a",
+      "statement": "scripts/derive-plan.mjs derives capabilities.plan.json from api-docs.json plus the source tree, fills only derivable columns, and preserves judgement columns (helper, helperBasis, helperRationale, flags, metadata, compact, resolution, staleCheck, redaction, errors, tests) verbatim on every re-run; it is idempotent — generatedAt only advances when derived content actually changes — and status never regresses on a re-run.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/derive-plan.mjs#L1-L28",
+          "version": "repo-lines-v1:sha256:0df55290270911c6c604fde82a09d87869c8544419bfb33e8c5070bc1aee5b5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YjJkZDg4NzdhZDBkYTQyOWY3ZWY1ZmY2N2NiYzQ0NWI1NTg4ZmMyYjk5MjM3M2M1YTFjYjE5ZDI1Mzk5OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxOGYyN2U2Y2QwMWQyNDhjYzhiYjE3NDc2YTgwODRmZDU2ZjdmNmZjZjk3OGUwMjMzMzY5MzQ5ZjEwMTUwNDYifQ"
+        },
+        {
+          "resource": "repo://scripts/derive-plan.mjs#L375-L382",
+          "version": "repo-lines-v1:sha256:c399c890fdcd5cf5f6ff52620cf87cd663653290e5b8d6eed1b894350ab50d81:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5OGRmZjBkZDlkNDhhZDIxN2RiMDI1OGRhOGRlOTMxOWNiMTUyNmFlNWM2ZWJhNWQ2YWYwN2MzNzY0M2I1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU5YzU0NDE5MTBlNWEwY2E3N2IwZTM4ODYzMWNmNmNkNmFhNzA3MjU1ZDhmODhhNGIyZjUwMDY2YjBjMmY1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU4ZGVhYTVkYjJlNDNhYjJiYzdmYzFiN2M4NjJlNjYzYTNmMzU3ZGZmYTBmNmZmNjY1ZjNlMTljOWQxN2UxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmEyYzY1MmQ4ZDMwN2ExZTlhZTE3ZWZlMjAzNDYzN2U2NmZlMWMyMThjODMyMjg1OWMxN2RkNmYzYzRlMGQxMyJ9"
+        },
+        {
+          "resource": "repo://scripts/derive-plan.mjs#L460-L472",
+          "version": "repo-lines-v1:sha256:1e6c52662116cd275e49e688a61663fe8a19fc52386627da99018550c0180868:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlOTE3ZDQwNWNhNzJhOTIyODgxZjk5MzFjOGE4YWU4ODdmNTEwNTA5OTY4MTM1MDI0MGJjNTliMzgxYzEzYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmYmUzOTE3OWM4NjU0MmRhZTJjMzUyOGY4YjFlNmY0MTA5NjAwOGYzYjkzNDExYjI5ZDdjZTExYzczMzU2OGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkMmM4OGYyYzFlY2ViZmJjZGJkY2Y2NTU5NDRjNTc1NzU0YjE4YTA5OTMxMzk1ZmY3ZDNlZmU5MzgwNjdhMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NWQyZTQ2NDI3NDk5NmMyMWIwNTZiYzRmMGMzNWZhN2M5MGNiZWQyZTQ0MGFjZGI3OWFkYjNiZTk5NzgzODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_953d2e18ad5640f6ab0de6a416a87135",
+      "statement": "scripts/generate-capabilities.mjs emits registry records ONLY for plan rows whose status is implemented or tested; planned-but-unbuilt rows stay out of the registry and are reported as coverage gaps.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L421-L424",
+          "version": "repo-lines-v1:sha256:49c79e1d377380dca6e1e854de24a2c80cd8378a5f9922d2156a6ec63f3b644c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI4Y2ZhYmJmMDJlYTJjY2Y2ZWE2ODU2NjA5NGJiYTQ3MDYzMGU1MTg0YWNkNDIwMTI4MjM1Zjg2ZTcxMmNkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdmZGQ1MTAwNzlhY2Y0NGM1MTdhZjY1Y2IzZmM2YzczM2ZhMzE3ZmJkMzE0MmViNmU1ZjI0NGM2NDE5ZGRkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNhNzE4YzVmMzM1OTI0MGYwYTAxN2U5OTIwMWZhNDU1NmY4MmFiMzllY2ZkZjZhOWFhNjJhYjliM2QyOWI1MyJ9"
+        },
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L7-L11",
+          "version": "repo-lines-v1:sha256:12b821be59a2ff8ff2f5bf3d2b7f4f034e7a779d0eb26c182a4e3dd178072b41:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY1YWY5YTUxNTQwZjM3OWMyZTAwNjIwYWViNGExN2EzZTEwM2I2YjBjZTZiMDljNGM0MjkxNjVkZjg2ZWMyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVkZGRlZmUzZTdhZDhkYjZlOTM4OTU3ZjIzZmRkNmRkNWRjZmQ2MGQ3N2IwNDZiMmFiZjZjMmI0ZjBiMDBkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EwM2NlMTE5MjAzODBjZWI4Nzc3NGYzN2U4YmI1NzdmZjEwYjliOWIxZjM0YjBhOGIyZTY5MWZlZWMzMWUzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU4YjdkZTczNzU3OWQ5MTRiOTgyMWY5YzhhNDFiNzA0Njc4YzJkZDVkN2YwOGNlZDgwMWE1MTE1NjYxZDM0YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b85fe88fc754467ba14c5355618f11e",
+      "statement": "A record's inputSchema is derived at build time by parsing the implementation method signature in src/resources/<Client>.ts, and the compact outputSchema's dropped fields are derived as TimesheetEntity properties minus TimesheetSummary properties from src/types/timesheet.ts — never hand-maintained twice.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L250-L282",
+          "version": "repo-lines-v1:sha256:53506f4f3347c6859e1e8f9e26e669e09b480fa1fbc96110599dc3cd5d3b9fb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NWUzMzFkZTg2YjdiNzU5Y2RmZjBlZmQzYWU3MzI4Njc2NjAxMGRlMzBhMmVmMGZlNTM5YmU0YWVmMWJmZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MDFmNzg1YjcwYzAzM2VlZWVlOTgyOTg5YjY2N2M2MDQwYzIzNDg3MTIzOWYxMmI5MzgxMThjZGI3NjQwMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNDlkYjk4OWY2ZTRlZWY3ZDJiZmVhMjgzZDEyOTg0ZTBhMzZmYmQxY2IxYzJkMGJmNGY2YmI4NTM4ODdhYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MjU1MTg3OTVmM2NlNjhkNGJlMTNkMmU5ZDMzNGY4NGNkMjJkZDJjOGU4ZTA3YzAxMTMwNmQ2ODZmNjJkYjMifQ"
+        },
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L355-L390",
+          "version": "repo-lines-v1:sha256:7e6f1ae8b270e4c4b4bd29114bbf60cbd7a62d932bda4df86922223b51a86b9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YWQ0N2VjNzMxYTlkNjMzMDU3NjAzMzI2N2NkYjUzYzFjOGVmMTk4ZDE3ZTE5N2I1MjNiZGQ2ZGVkODgzNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMmEyZjk5NmYwOGU2ODBiZDI5MjEzNWE2ZmE0OTc4YmRhMjZlNjAyZDg0ZjMzY2IxZDU5NDc3NWQ0MzA0YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxMTllNjFlZDJjOTRlN2UwZTU2MjQ3MTBlYjRkNTdhZDMzMjJjMzcyYzIzNmU2NWZjNWUyYWE0NDY2YjE2YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYmU5ZWEwZDRjNGRkOTM1MmIwNGE3OGNjNDg2YWM5YzA4MGI4YWEzOGJmZmU5ZjZiMjFjMjkyODE4ZjhjOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_274976e385e74e53ba87ffdbae2e4cb8",
+      "statement": "The invoke layer relies on the registry inputSchema key order as the typed method's positional argument order: buildArgs in src/operations/invoke.ts iterates Object.keys(record.inputSchema) to build the positional args.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L33-L38",
+          "version": "repo-lines-v1:sha256:771ad298a8aad50fe5bbba37006ba3212bfd8735bf498402cc2351061d6fff6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFhMzMwMTIzMTg3MzYwYTMwNjhmM2U5MmZkMGIyMTVkMDhiMTQ2ZGUwMjNlZTkzMGRhNjZmOTIxZGMyZmNlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTljYWQ3OWU0NmY3ODI2Njc5NGQ0NTUyNTRmOGVhNTIxNTQ3ZWJkNjYwM2YyN2ViZjJjZjEwNDU4NjNhYjZkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZlODgwMjlhNWJmMWFjOWU5NGYxZDg3YzA4ODBmYTAwNzFkYjRlODA3YTNlYzEzNjJiNGFmYmM4ZmY2ZmRlNSJ9"
+        },
+        {
+          "resource": "repo://src/operations/invoke.ts#L430-L441",
+          "version": "repo-lines-v1:sha256:5aae6155f4a2889779612a0aa127c00d1ad0e6cd5ee22aa271262d6529f33615:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjY0MmJlOWMxMGU5NzgyMTBiNzZhYWFkYjQ4Y2I4MmYxZjI3NTQwODgwNTg1OWVmOTJjYjVlNmMxMjk3NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNDE3Y2JmYzViMzYwYThjNzI4OTIyYTM1MzcwYmVlNWM2M2RkYWY5YzM1Njg4MGRmODM3YmRhNjQzYmZmNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_041b7a3241124d8cbf4b6a31c316bd22",
+      "statement": "generate-capabilities.mjs supports a --group batch mode that limits the rebuild to one group's section and preserves the other groups' sections in capabilities.json verbatim, while a full run rebuilds the file whole.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L160-L164",
+          "version": "repo-lines-v1:sha256:22dd94c8c2814f6ff1d17adbf1f517c798f70881d7b21cbef081f0d5f6148532:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk5NjdlYzFlZDM4MzZmOGViMTdhZmYxNzJiNWJmZWY3ZGU2MDQ4NWE0MzljNmNhMTFjNTkxZTE3NTU3MzlhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyNDg3MmM3NzYzZjI0MTkyNDIzZjA3OTQxYWYzZjk2Nzg5Yjk3M2QyMWRkM2JmOTJlNjc5ZjY4NTVhM2I1YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWNiZmMyYWQzNmViYjM1ZThjYjdhNjdjZDY0MmQzNDY0M2JiMjVjOGVlZjRlZTMwMzFlMmE4NDRlNmQ3N2U2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUzODI3ZWY0MDRlZmIwMzg3ZWUxODRmOTRhYWNiNjM2YzkwNGI5OTU2MDI5YzgxNjQzZmRiMzc5OWZkODU5MiJ9"
+        },
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L495-L520",
+          "version": "repo-lines-v1:sha256:f3339b85d21dfaafd992e07157a4b6273fee37a9c1ad809ede53bab6cf4ca136:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZTE2ZDA0MTA2Y2NiNGQ0NGI5NDNiZmFhZjU4MjUyMzYwN2M3NmQ4ZTNlODM2M2QyNjEyZjY1YzM4ZTE1M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5OTQ0NmRmMzQ5ODczOTA0OGJiMTA5ZWI5OTliZjA0OTE2OTlkMjk4ZmQxNGM0ZmZkMmZkNmZhZmUzNTYwM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4OTNlYWQ4MzVlNzBlMmI3YTYyOTllNWVkN2JjOTVhZjUwMGI5ODE5YTdmOTNmYzE4MzA5NGU0MWI4ZmUxMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8025201a81e4aeeacccc9b9143c4b2d",
+      "statement": "Per-record test staleness is pinned as the SHA-256 of the per-test-file hashes joined with newlines: the generator computes it that way and the checker recomputes the same composite hash, failing when a test file is missing or any test file changed.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-capabilities.mjs#L243-L258",
+          "version": "repo-lines-v1:sha256:fa48c8fab8d35f3d27d93d10fe178b0e2b0976c5984767940258721fb15a3c66:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZTVmYmUzZGNkYWM4NmI3ZGUxNDQ2NGRkZGFjMWQ0NTg0YWI3MDkyYzRlODVjZDQ3N2U4YWM5MWZhOGVkYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMTNkZmM5NTIzYWRlMGVkOGQ0NmFjYmI0ZTY4OTUxYTA5NjA0N2MwMjA4Y2YzY2EwMGM5YTVjMTNhYmYyOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMDk0OTg3ZTQzNjExYjczY2Y5MDI5ZmFkNzc1NTI0ZDhhN2UzYjJhODIyMTVkNDUxZmI2NzkyMTdhYmUzOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkMWZmYTBiYTNjZTI1ZWI1MDA0N2YwNDAxNDI1N2M3NDkzNWJmZGM0ODg4NDliNmM0Yjk1MGEwOGY5MTc2NzQifQ"
+        },
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L450-L455",
+          "version": "repo-lines-v1:sha256:32d3c38a47d2ad10a7ec817e126350e0ef6174010bbbe7fa2576553214744129:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmM5MjI0NDI3NDM4YTE3MTA3MTUzYTcwOWI1YTkxYTM0YTk3YTlhZGI2Zjg1ZjVhMjYwYTRjYmY2NjM2Njg5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdkODljYjdlOWY0YWJkNjk3NTg4NTIzZmRhMTljZmZkZDgzN2MzNDZlNDk4YmQxNjQ2NTEzOWE2YzkxMjZkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZhNWQ5M2ZmYTAzM2UzNjRmYjgxMTY0Y2UzNWI2NmYxNGM4YzA5ZjA3YWUxODY4ZThlYWJhM2E1YTM4MzUxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU4ZjRlNTNjOTdjODA1YTQzYTcwYTRlMjEzNjc2ZWU2ZGY3YTU5MDhlZDAyNGQ5MDM0MDhkOGZjNzg3ODQ1MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b05cb77adb7a412c86209d01e7622f7a",
+      "statement": "dispatchOperation in src/mcp/dispatch.ts uses getCapability from the registry as the single source of truth for an operation's effect and refuses a call whose dispatcher effect differs from the record's, so hosts never keep their own copy of the table.",
+      "evidence": [
+        {
+          "resource": "repo://src/capabilities.ts#L9061-L9069",
+          "version": "repo-lines-v1:sha256:2d201cffb3c65c6cf38c9356d37c29d5222802851a0bfca4ee8649055250f212:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWFmMjJjZjA3MzI1OTJjMjQ3MTQxY2JlNjFlZmExMTAxMjYxMmY1YTMxMjJiOWFmOWJiYWY1MmY1NzI0ZDE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDVhNjNhNGM2MmNjNjAxNDIwNDc0MWRhZWVkMGFmZGU2ZWUxODIxNzdmZTczYzA5YzYxYjlmY2ZhNmMzNzNlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzk2MmExM2JkMzExYmEzM2ZjNzE3NzM3YjQ1NDM5NjBlNWIwZWRlYjIxZmM3YTljY2M0ZWRhZTNkODlmZDI0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+        },
+        {
+          "resource": "repo://src/mcp/dispatch.ts#L45-L60",
+          "version": "repo-lines-v1:sha256:4ffb70b276135778f112ba07f2b4fbda5dfdefcef2dd9f85845ce36aa6ef4359:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZTkyNDk4OTY5MDc3ZmJhMTg3NDU1ZWYxMDQxNDFmMjkxNzFlZTU2OTgxYjU1MjQ4NGEwOGU0YWU5YjdiMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5M2ZlYjZlZGM0ZThkY2IyZjZjYjYwNDEyZDliZGZkYTIxYTUyZDM5MzhkMWUwM2VjOWFkNDdkNjkzZTY0YTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be0baeda5b9d4a918aa0b900c99312c6",
+      "statement": "check-negative-fixture.mjs proves the gate fails: proof 1 runs the checker against test/__fixtures__/capabilities.plan.drifted.json (the committed plan plus six pinned defects — a mutation with dryRun false, a mutation without a staleCheck answer, a helper without a rationale, an out-of-set redaction, an implemented row downgraded to planned, and a ghost test title) and requires at least 5 failures across at least 4 distinct rules; proof 2 flips one \"dryRun\": true literal in a copy of src/capabilities.ts and requires the [staleness] re-render rule specifically to fire. It exits non-zero if the gate passes on either input.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-negative-fixture.mjs#L1-L30",
+          "version": "repo-lines-v1:sha256:1f22a19eab36be2ad666b577bc56e64922dc14aad1ef5b1380f2b5dd6194f892:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZTQ2YTc5MzA1YjJmY2FlZjkwYzgxZGE0OGYyODYzMjVhMWVlMmNmZmU3OWVmOTQwYTE0NzQ5MzJlYjMyMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZmJjY2M5ZjQ5MzgyYzZkOWNiNTc0YzA4ZWQ2Zjg2YTZmYWVlZjlmZDk5M2YwYjI0YTUxYzJkOTNmMzFmZjkifQ"
+        },
+        {
+          "resource": "repo://scripts/check-negative-fixture.mjs#L95-L135",
+          "version": "repo-lines-v1:sha256:e2a805ff2a18fc67d3b387833e2a4e5397f1302b6b991700578132c9cc03d67f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMmQ1MGIwNWRjNmY3MjAzYTYwNzg4MzBlODk1ZGNmMmJkZDA4MjczNGYxYWExODM4NjBjMTc2NTM5YWE2MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2YzhkZGNkNTM2YTNmODY1M2Q5NDE5YmQ5YWY0ZTQ4ZTY1YzNmZTExYzNmOGZkNmViM2FlNGY4N2Y2YmFlZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZTkxZWI3NDIyZDk2OWEyNmVlYTY4MWQ4OGUxMzM5ZWRjYTA1MWZlMmM1MzJlNzIyZDVjZjRiZGEyY2ZhOTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlZmZlY2Y2YTU4YjI4ZGFjZDcyY2RlMjdiMjEzZjgwYTc2NmU5YmIzZDJjNDVmNTMzMmE5NDNkYTBlN2RjNDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_667d05720d8848e382632c2f48f427da",
+      "statement": "Before running its proofs, check-negative-fixture.mjs verifies that the drifted fixture's row ids still match capabilities.plan.json and exits with a 'fixture is stale' message otherwise, so the fixture cannot silently rot when the plan's shape changes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-negative-fixture.mjs#L72-L86",
+          "version": "repo-lines-v1:sha256:881786d977dd52a06c9164b33cd338927872b22ea4481b68e5774134dc51211c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNTNiYTM1MDk2Njc2YzUyNDBjYzA4NDQ4M2ZlMDM1NjE3Zjk0ZjA5MGMyYTA5YTI4NjdjMDQwYWEzNjE5ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxMDlmMDc2MDU4N2U1MTc2YjdhYmI5N2JkOTIxNjUxNDE5NDI5ZTM1MzlhZDljMmZjZDdmNGNmYThhY2VmZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYzhhY2YwZWQwNDdhZjA0OWNiMzM0MmFmODBjMDQ2MTZmNGMwOGYwMTIxNWJmZGU2ZTY3NjZiOGRjZTBlMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e50376629df4b379cd09a8936e1c2c2",
+      "statement": "Retry metadata is derived, not vendor-supplied: reads and idempotent-flagged operations declare retryableStatuses [429, 500, 502, 503, 504] as the statuses a caller may safely re-issue, other mutations declare none, and idempotencySupport is always 'none' because the Kimai transport does not retry and offers no idempotency-key pass-through.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L400-L414",
+          "version": "repo-lines-v1:sha256:e5dc71714a21c9d0189243fbd62dadbe96c1f424e96972ca25bcd76dcb18ba87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDQ4YWVmNjg4YzBiYmVhMTZkY2U2YjJhNjgxOGI1YmUzMDU1YTNjOWUyMjJmYjcyYzg4NmQwOGY4MmM0ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNzc2MGMyMmJjMTNkM2I2Y2NkMzMxZTJjZjExMTg2MTE3OTg1MWY5MGEzM2RlOWM3NzBlNjg2MWQ1MWQ1YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NzJiN2YzYTJiY2FiNmUxNTM0YTY4ODgzNjgxMmM5ZjlmMjU0MzVlY2RkZjBlZDMzMzUwMWRmNTRkZTJlNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMWRjNjhjODI3NmVmYTEzNzVkYzAzNDZkMTI1OTdlMTg2ZTAwOGJmNDlkYTZlYmY5NGI5YmRhZWE5YzJjOGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2073dd6a29444a8aa77dcc481ae027cc",
+      "statement": "The permissions field is always the string 'unknown' because the Kimai API documents no per-operation scopes; the token's permissions gate every call.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/generate-capabilities.mjs#L467-L470",
+          "version": "repo-lines-v1:sha256:ec4ceaeca8ae33e4bc03bd73261770c9431a61fa25341564398c2cf589cd16ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY2OTVjZmJlYWQ1ZWI0NzExMmMwMjUzODk3YzA3YzE5Yzg1MTY1OGIwMmQyOTgzZmZiMzEzNjg3MzBjZTNiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYThiY2M2YWQ5MjgyODU5NTdjNTk1M2JkNzY0YmQzZThmZTBiMGViZGMwNzc2NjlmYjk5OTM0ZTQ5MmY1MGFmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU4NmRhOTRkZGZlYThkMWNhOTNmMTA0NjI5ODA5YTAxNWU0OWEyNGJkYmI3ZTY3MDM0NTVhZjA2ZWY1Mjc0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU0YjFmODk5YmYyN2UwNDFjMDdlNjY0M2FhNmE0Y2UyMmRhNTliMTQ0ZjliNDVlNmQ3ZjdjNWU4NjljYzM0ZiJ9"
+        },
+        {
+          "resource": "repo://src/capabilities.ts#L38-L40",
+          "version": "repo-lines-v1:sha256:34710daa182bfafe2ce01b1be85d4023a0e1b405ca40556397a916a2338ec7fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBiZjYxNjAxOThhZmE4NDY4NDY2NmE2YjAzZTA3ZTdjNjg1ZWVlYjE0MmIzZmYyMTY5NjI5MWQ2OWZhMDU2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI3YzE3Yjk0ZDYyZjg2N2M0Njk0NDliODI2ZWQ4YjMyNjIxZTYzY2VhNGU3OGRmMjJhOWU4YTBlNTg1OTQ0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RkMzUxMjRkZjhmYjg0NzYyZWM2ZWM4YmFlNDcyOGNiYzVmZGZjMGZhZTM4N2UyN2QxZmYwYzQwMzBjZmZhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY5ZWU0ZmRmNmQyMjhkYWZlNGM0OTRlYWU5OTQ1ZTA2NTJmNzMwZmMzMDQxZWFkZTA4MDdkMjhjNmEyMGNmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c8cc151e24647c9b2f5df90d9fd0953",
+      "statement": "check-capabilities.mjs --ship fails the gate when any in-scope plan row remains planned or implemented, making it a release gate; it is wired as the capabilities:check:ship npm script and run by prepublishOnly.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L122-L131",
+          "version": "repo-lines-v1:sha256:bb7f6a796eb335f32b54e9e09e97b94e7f9802fb25c12f95f94eb7cb71bd482b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMzEyNjgzMGY1MGY1MTBjOGJhMDE4ZTI3MmMxN2EzZTZkY2ZkODNiZDZlM2MwYzZmYjRmMzRlZDU0ODFjYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OTgxM2I5NDI2YTA0NTM5MGZkZDk3Y2Y5MjNkM2IyMjY0MzBiMzY0ZDFjZGVlYmVkMGVhOGQxZmY1ZTBhN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMzEzMGYwMGIxZWVkMTgzNDYwMzQxMmM1NGUxYzhlNGY5NmYxNjljZmE1MWY5ZjVjODJkNzkxZmFlOWEwMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMDQxYzhiNDcxZTgxNzVkNjRjOTA4YmI3MDg2OWIzMmUxYThhOTY3N2UwZjUyZjQ3NWFmOGRjODgwMzg3N2UifQ"
+        },
+        {
+          "resource": "repo://scripts/check-capabilities.mjs#L224-L229",
+          "version": "repo-lines-v1:sha256:bd62967419001038e92cc342a57e4ea450a98b870e8319edb21f2c837e9ee305:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk4YmVmNDMzOWEzY2MzYjg1M2I3Y2FjNzM0Zjg3YWEyZDRjMjZjZWYyYjg1NzU3MzkxOTI5OTQxZTRjODhiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzVlMjE3OThiOGQxNTM3ODA3N2E1YmEzMTNkZDZlYjZlZTMyZWU0MTZjNDcyNjVkNTQ5ZWUyYWRlNWYzOTI4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }
