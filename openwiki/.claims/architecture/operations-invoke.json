@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fcb72a3c8f4f1d699d4bf4b75dace3d45a12656b540e79a2223973aee36d352d",
+  "pageVersion": "sha256:5704280e8d38e72dc112058cc1361d91d0f40ea66cf915b53a084b6635951fe1",
   "claims": [
     {
       "id": "claim_4f789e30090d410391b410414c126c6d",
@@ -83,10 +83,110 @@
           "version": "repo-lines-v1:sha256:4aad63852fb07da85268a8f98ec4f69c357e79984645f92745d6fc3750d5b716:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmODQ5YmI4Y2JmYThjYTI0OWMzMzlkMWRkMzNjODdhMmE0ZmM0OWE0MWExNjU0YTEzNjMwNGRkMzMwMTVjNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYTg2MjY3YTNhY2Q4Njg0MGY5YmIyMTlmYmEyYjcwMjcxMTUzMzQ4MzZlMGZkNzMyMGIwMDQxZjA1NTVhZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMDYyZjQ5N2Y1YmYwMDkwNDJjOWRkMmIyOGRhNDE3ZTQ2ZjljNmZiOGRkZTgyOWZmNzZjNjhhMjdkN2ZiYjkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_cc6e5ba0666d4a71b1aee2931cec8a6b",
+      "statement": "src/operations/invoke.ts documents its caller contract with runnable examples: a read invokes directly, a write defaults to the SDK dry-run path, only an explicit dryRun: false executes a write, and a destructive operation additionally requires confirm to equal the operation key.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L11-L18",
+          "version": "repo-lines-v1:sha256:1a110f7f36ce596994b698ff19484312cca975f65afdf689420af4ad15f37e69:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFiMDQ5YzhhZDVmZTJmM2UwNTg5ODgxOGE2OTQ0YTYxYmFkNDJiYjMyNDQ4YmZhZmU3ZGE3ODFhMDJkODcwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIzY2I0YzEzZDY3NzU5ZDU0Zjc2NzFkNDQwMzQ5NzJkMDkwM2EzOWQwOGFmYWU3M2JiOTgxZWI5YWIwZGNmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTJlMmZkZmZlZWI1N2ZiNTVjMmM4ZmRmYmE3MTFlOGVhODJiZjIwMGNhMTNhZGI5ZDIwMjIzZTJlZmUwMjE3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQwYTc1NmUzYTA2MTkxMGQ2N2E3MzlhYTYwMWFiYmUzZjM1MTgyZmJkMzYxZjVkNzdhNzc5MWVjNDA1MWNmNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c60cafabe3541638516d886bcd41747",
+      "statement": "validateInvokeInput refuses (with code CONFIG_ERROR) rather than passing when the generated catalog serves no closed input contract for an operation, because it will not validate nothing.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L211-L222",
+          "version": "repo-lines-v1:sha256:fd0d7de4b5036a919625081b5e1fdadbec12c12b5ac19943fa3e7cccf234e6e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjQ1OTE0ZDIzZDA0MmJiMjE0N2M0NmE0ZDdjYmM2MWY0ZWI3MjA4OWViOThjMTc4YzE3OTIzN2ZmMmNmYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNGRkYzA2MmYyYzU5YmJhN2ZiMmQ1NGE2NDlhY2Q2MWUxMWY2NjY4OGRmOTlkMmIyMzJiODhmNTViYmYyMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzMGIyODZiZDQzYTM3Y2QwNWE5NDRkZTIzYmEzMTVhMjA4NGY0NGUxZWEwMTFjMjNhZDNlZGVjNTEwMWQ0YTYifQ"
+        },
+        {
+          "resource": "repo://test/operations/invoke.test.ts#L272-L277",
+          "version": "repo-lines-v1:sha256:d2c729ea2ade7f6adc18fe267831fa4b69711a2d8645b154c7eb0e55c908933d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdkMDE5MDJhMjQ0OTJhODgyOGI1MGY4ZWVhODdjNjk4MjYyM2JjZjdiYjUwZGVkMjIzYmQ0MmI0MGI0MjQzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYxMTljNGEwN2ViMzVjYzJjZTBjMDNiODliZjgzMTMwMzU4ZTVjNjkyNjI3MGE5ZTIxMzQ1YWYwZDdjN2EzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjUzYzU0MDBiMGZkMDdhNmExZTY1NDU3ZDQ3ZDE5MGYxNjk4NTA4YzBmMTllMDdhZmIwOWI2ZDBhODc2MGMxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YyODI0YTViNWU5OTY3ZDE0OWJhZjhhZGYxNTQzMzg5MTFhMmM5YmE1YjVkMDgxMDU3YjE4MmFiMTVmODk4NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d04632839be145c6afa576c4708ae9c0",
+      "statement": "unknownKeysRefusal is an exported error-or-null helper: it returns null for clean or non-object input (never throws) and otherwise returns a KimaiConfigError naming the unknown keys, the valid keys, and a nearest-key suggestion when one is close.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L141-L166",
+          "version": "repo-lines-v1:sha256:d24f9e87b6be76de5822545b5f03574ba16d14a4e927afb73f27dcdac2668a0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNjI0NmYxMDU3YTY1MmU2Y2Y2ZTllY2I1ZTAxZjAzYWZmM2Q4N2VlZTk2MDFjMmFmMzQwYWE0YTUxZTZmYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMmY3YTJhMjkzNjY2NWY4Nzc2NmNhNTYzZDg1M2E5M2Q1NmZmZjJmYTE5NGE3NzYyZDdhZGI4MmNhYzEzYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZmIyYjNkNzM1MzlkZGVjNmNhYTJmNzc2ZjAxOGNlNTZmYWY4YWYzM2I1NDRiYWMyNmEzZjM0ZTdjMzE3MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NmQ0MjZjYTdjYjA1MGE2ZDFmY2ZhNGJiMTc4OTY2YzNhNzUxZjdjZjE3Mzc0MGFmODdkNDExYzNhOGMyZmIifQ"
+        },
+        {
+          "resource": "repo://test/operations/invoke.test.ts#L245-L263",
+          "version": "repo-lines-v1:sha256:8eec43404945194ebcecc75d29d986a6308cb1fad9fedfb7d4ac9b5e96cfc66f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNDRjMDBjODYyYjU0YjYzN2M1MWZmMWEzNDBiOWRiNDI1YWY0NmY2NWI5YTIwMWJkNTQwYWE2ZDFkOTJmZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NWNmMDhmODRjNWEyNDE3MTY0OThhN2E3MmM3YzdmZTQ3ZDg4NDk2MDJiNjE2MmNkMmJjNGE0YjJjMmFhZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZmVmMjhhYjMxMTExNjFkOTQwYTFmNzY4MzlmZmMzOGRiZjAxOWMzZjVjZmQ0MDY5OTQ4ZTY1Zjk1YzU1YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MTBkM2Q0Njk0MjU5NTI4YjEyNTRlNWY4NTczMjk5MTUyMmY3YWM5NzZkYTcxNTk5ZjdlZGFlNmE2YjNhMzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57280a7f203c40fca09f3a13a2f67899",
+      "statement": "dry_run and confirm keys smuggled into the payload are refused by the closed-contract check because those flags belong to InvokeOptions; accepting a second spelling would let a caller believe a write was acknowledged when it was not.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L200-L206",
+          "version": "repo-lines-v1:sha256:288589d42b8f16acfe0e9ae5f939095a64644d34685ddca76e021a43f4f78cc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZhYTBhNjdmZjcyZDdhMWIxMGJjMTIxYjc0ZGVlYjc1ZmJhNTU3OWE3ZDI2ODc5YjY0NjBlNDM2MzdmZWM1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJiZGEzYjg4ZWQwZGQzODhiOTIwZjA4Y2ViYjA4Mjc5NThkNjQ3ZDA5NTlhMmNlMzlhMjczNWUyMDU2MjMwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmEyYmY0ODAyNTUzZmZiZTZlM2NkOWE5ODFhN2RjZjQyMzY4MTU3NmU1M2U3NjUwMGMxODE3ZTgyZmVkMzMwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzc3ODMyNzU2YTBmZTc1YzlmNDc5YjA5Y2E5MzBjOTY4YWVmNDJiODVmMDBkNTQ3MmE0NTJkZGQzZmQ0NWQwOCJ9"
+        },
+        {
+          "resource": "repo://test/operations/invoke.test.ts#L149-L154",
+          "version": "repo-lines-v1:sha256:08a2e8f79da5676e4fe1416f0ab9fbae236c3887338df449ed378b2c993a482f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc4NjYxNjA4ZDQzOTJlZjU3NTdhYWY1Y2IyMDQwODBlZmM4ZjA3NWQyMWQ2MWVjNTFhNzBiNGY1NGI3NDYzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNkN2ViZDFiZWE4YWIyZmU0YmNkNDI5ZDBmNTUzNTU2Nzc5YjhkZTVkNjdmYmUyZjZhNGEzYWFlYzNmNDA0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMwZDk5ZTFkNTQ4OTZhZDIwNmJiY2Y1ZTg1YWFjMzEwMmZlOTc5ZWVkYjRhNzQzMjVjNmUzZjI0MzRmNGE3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cd9815687a2e40a7ab3c69aaaa707fc3",
+      "statement": "A write or destructive operation is refused as not invocable unless the registry record has dryRun true AND its inputSchema declares an opts argument, since only then can the dispatcher force the call through the SDK dry-run path.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L490-L498",
+          "version": "repo-lines-v1:sha256:08f2663bf9b9d14a532f6a523a46710e417da422a8e6f614f5a7e5f92a20fc58:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDQ3OTFkM2RiOTRjOTMxZWFhMDZmZTRhYWE3OGE3NzEwODJhMjQyM2E3ZTA1ZWQ5YTVjYmEwNWI2NWU3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDQ3OTFkM2RiOTRjOTMxZWFhMDZmZTRhYWE3OGE3NzEwODJhMjQyM2E3ZTA1ZWQ5YTVjYmEwNWI2NWU3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkZDk5YzUzOWM3MDAwODA4Y2Y5NjljM2RhNzA2MjA5ODc1OGNkODM1M2IzNTE4MDY4YjRlODBiY2Q1OWE2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzg4OTFiMjg0ZGNlMDczOTc2N2NjZjc0ZGZkMzk0M2Q4OWMzZDA1MDQ1ZGYwZDJhOTc0YzI0ODE0NmY2MDAyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_964fbabf393345a9b660a72d17091414",
+      "statement": "The streaming refusal message names the resource's bounded alternative from the registry and catalog: the search operation including its dedicated MCP tool when EXPOSED maps one, otherwise the resource's listAll collector with an explicit limit.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L371-L383",
+          "version": "repo-lines-v1:sha256:172b8dd7ad3ae32cc9daad084cb4516a238374d4cad609ae04164ddc14144183:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNWI5MWJlYTk5Y2MzNDcyZmY5Nzc4NzAwMDg3MWMzZDI3MTBlZjUyMWI2YTIzN2YzMGVhM2FhNTUwZDRjOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZTg4MGViNGIwZDc1NDE3YWRlYWM5OGMwMjhkZmVjNTQ4ZmVmZTIxNmQzNDk5NzE4NTQ5ZTY5MmIyOGExZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYTJkMmNiZGZjYzQ2OTU3MDRiNzMxNmU4ZmI0Y2U3Mjg2YTY1OGEwMTc3Mzk5NDk0MjZiYjZiN2NmMzQ3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMWRlNTAyZjM4OTZhM2I2ZjAzYjU1ZWY2OWI0MDZjZDkxZWZmZWExNTdkYzY2NDMwZTVkMDVjOWYwNDU0N2IifQ"
+        },
+        {
+          "resource": "repo://test/operations/invoke.test.ts#L160-L177",
+          "version": "repo-lines-v1:sha256:fd3ef1a745ba8e3b1e2b52d1cc545eb98af71d84f7c765e1fc4a94b771228948:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZTZiYzJkZGE2M2Y1OTNlNDNkZDlhMjc2NjJlMDNmZDg4YzA4NzZhMDYwZmZiMDU5YzliMjI1Y2I5Mzc1ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzNzIyYzg0ODdlYWNmMGNlY2UzZTdmZjMxODhjMGYyMGI5MmIwZGE3YmU3ZGM1YWRhZTAwOTFjYjE5MDUyOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3OGEzMzZhYzM2MDQ3ODFmYzAwNzVlZDNlYjI0YjZhOGRkNWQxY2Q5NGUyYzQzZDliNGQ2NDVkNDY0MTc4MjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_30a69226930f45d78f72fb7a214de9fe",
+      "statement": "resolveInvokeTarget returns the typed method bound to its resource client object, wrapped as an async function, after refusing a missing resource or method with a KimaiConfigError that names the registry-versus-implementation drift.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L314-L336",
+          "version": "repo-lines-v1:sha256:222b1a69bbf79a468f8afca6870eb2721ab4bb861c655a514574dc4b47b27119:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NmYzYmJjNTJkYzE5MWUyMWUzNzZkYmM3ZGVjYmFlZWRmNDg0OWYwYWY4OTA2OWEyM2I2Yjg0NGQ0MjRjYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4MTFkZjBjN2VkZGUwNjhlZmUxYmRlY2MxZDU2ZjM3OGZkMzdjYmRhY2I2NGM0NmI5NmJiMWE0MGQyYzZjNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MWFkMDkyZWYwYWRkY2I2ZjlmYzA1ZWYxZjEzM2Y2YmEzYjM4ZjA5MGFkM2Y1Y2I3OWNmMDZjZDlhMzA0MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff1a923dae514efd9c961acb6ebafed8",
+      "statement": "The code states the ownership rule that validation and governance live in exactly one place (operations.invoke) and that the MCP dispatcher in src/mcp/dispatch.ts adds only the effect boundary and delegates, with an explicit instruction never to add a second write governor.",
+      "evidence": [
+        {
+          "resource": "repo://src/mcp/dispatch.ts#L1-L15",
+          "version": "repo-lines-v1:sha256:020f8bdc67a781205aae461c04a825449a352a29658097fc7bceb6a44d9f29d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MTE3NTBlNTdlZGZkNWQxNmE2YTQ4N2I5NThkYTdiNmIwYmYxZDA5MzljMjA4NTc0MTk3MjA2NzQ4ZWY4ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMDg2ODc5NzdiYmE3Yjg4NWI4Yjk0NDE0ZjU0ODE2MWI3Mjk2NjI0YzE5NTIzMDk4NTI5ODAwOTVmNjE0OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZWVlYTliYjE2MjI5MzA0YmM4MjkwNWMxMjAzNjQwZTY3OTU1OWE1Njg3ZGM1Yjg5MWEwMGE2MzZmNzEzZGEifQ"
+        },
+        {
+          "resource": "repo://src/operations/invoke.ts#L26-L29",
+          "version": "repo-lines-v1:sha256:ed9f9270a6902586b8c3af1b6699092f5f9c2c67aefd90e9fa00afcf83d221d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNhNWFlYjgyZDExOTNmZTdkNDg3N2MxZjUzOWU2NTJiMTEzZGEwNjA0ZmE0NDhlODhhZWIxY2YwZmU3ODUzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ0OTdlZjRkN2IyYWE0OWY3NjliM2Q0Njg1ZTZmNmQwYWJlYjIwZjJlMWM0M2ZjYTM5MWYyZGNmNjI4YzkyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjMzNGJmNWQ1Mzk5YTQ4ZjNiNDA4OTZjZGU0YmJiN2ZmOTgyZWVmNzhlOTMxNjAwZGVkYzQyYmJlMDQxMDVkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTljYWQ3OWU0NmY3ODI2Njc5NGQ0NTUyNTRmOGVhNTIxNTQ3ZWJkNjYwM2YyN2ViZjJjZjEwNDU4NjNhYjZkMyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3751c9ef8a1b7a1640de823c1f51a938dc77b397bfd13e774d07ad9a9ccdff3d",
+  "pageVersion": "sha256:80614428f06bfca9f738b1681cfdac277a77266a3099145c6485e56e2a67092f",
   "claims": [
     {
       "id": "claim_017cfc71b870492cad2aaad7f0ad889e",
@@ -47,20 +47,6 @@
       ]
     },
     {
-      "id": "claim_a70f3388993143c592431bd712c6c6d4",
-      "statement": "public-surface checks that exports and tsup entries match, targets are emitted and loadable, and that there are no runtime dependencies or non-builtin bare imports in dist.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/public-surface.mjs#L1-L40",
-          "version": "repo-lines-v1:sha256:0cb6d0a664fd5f06bc5ba2b862f506f3c3280f30cad553a8c58a2b860c18f249:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODA4MDIxZjQyN2I2ZThkNjFkYzdlM2I0Y2U2ZTY4YjQ5NWVjMTZiYjA3ODhmMGZkZTU4NWEzODU3NGEyZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NDc5MjE1YjNlNWNiYzMyM2MwZjA3ZWRlZGMxMWRmNjkyNmE3ZmQ0MmUyYjA1ZmE5ZTBkZTgyNWI2YmE3NDAifQ"
-        },
-        {
-          "resource": "repo://scripts/public-surface.mjs#L193-L205",
-          "version": "repo-lines-v1:sha256:2b5bf6ddfa4c790b15f31619ede3f1cfa309e4ec041b2315c7eee604671e4685:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZWQwNTRkNjg3MmEzNGIwOGQ5ZDEyMzA3OGRiYmRhOTA2YTg3NzlhNThlZmUwNTU1M2ZkOTljODZmNTkzMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxODZjZTgzMDNlMjkwZjg4ODc3OTRhNDljMTI4ZjkxZDRjNzUwZTc0YjhlMjEzMjQ3OGE4NzkzOTQxMTBhNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMzliYTE1ODY0MTQ1Njc4Njg3Nzg0ZDhlZTdjMWZjMTIwMDZjYmVhYmY0MmQxNTRiNGQwNjM1ZjM2ODgxMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZmVhNzg0OGI4YjZiNGY5YTg1MTRmMDMyNzdjZjkwNTUwMzk2MzRlNWFlMzdiYWE1YjdmZjVjN2Q3YWQyYzcifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_c825a2399bda417ca61012939b99406f",
       "statement": "check-mcp-surface statically verifies dispatcher tools, catalog reachability, core size against the manifest, verbatim META descriptions, and absence of credential leaks and credential fields in closed input contracts.",
       "evidence": [
@@ -79,10 +65,44 @@
           "version": "repo-lines-v1:sha256:b5500e0ef814c26a6202940c3d7023262b373040fc9ed62b4ff0b5727a0acc0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzZkZjdhNWEzYWFmMTgwY2ZmZDFkNjVjNjQ2ZWY2YWVhMzUyY2MyNzc3NDY4NjE5OWNkOGZiM2U4OTljN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MTNjOGY0NzAyYzk4MDE4NDExZDM4NDBmMmFiNDViNWFkZjBjM2M5N2IwMDIxYWRmNjU3NjVjYjJjMzU1OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9008f9ecd6b54e868a7edf119471682c",
+      "statement": "The `public-surface` gate accepts self-references to the package's own name and all of its export subpaths in `dist` bare-specifier scans; the actual no-runtime-dependency gate is the empty `dependencies` field.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/public-surface.mjs#L202-L219",
+          "version": "repo-lines-v1:sha256:07dbf0c24135f454404c9b65cd3f93aa093e2af515306f19f80f031f5af35acb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWNhMzM4MzI1ZTIxM2EzNzQ1ZmFkYzQxY2M1NDg5YzIwNGU3YzExY2Q0ODQyMWUzYzZmOWU4N2NlNDU0ZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlYzBmM2ZlY2ZhZWFkZDEwYmEyM2IzZTdhOWQxOGJlOTUyODc1N2E3MWU5ZGNmZWIwNTY4MmQ4Zjc4YzdlMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNzIzNmZlMWU1OWMzODAyZTdkZjczOTAzMmMyZmRmNmYxNTMyMzBkYzk0MTliYjI5OGFkYjE5OTEwZmM4MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a72883c94ad34082aacdb9a6bbc9eb8e",
+      "statement": "`capabilities:check:fixture` (`scripts/check-negative-fixture.mjs`) proves the capability checker fails on drifted inputs: a committed six-defect fixture plan requiring at least 5 failures across at least 4 distinct rules, and a hand-edited `src/capabilities.ts` copy whose flipped `dryRun` must trip the `[staleness]` re-render rule; it fails if the checker passes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-negative-fixture.mjs#L1-L45",
+          "version": "repo-lines-v1:sha256:2a0701b54ec5c134740e7a25755384dfb1802b88a4d76e5c95310e525e1d5896:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4OTY2OTQ2MTZiZmM1MDI3NTA3MTkzMTBiOTI4MTk5ZTQwNTc3ZWIwNGE0MTYyMzVmNTBhNWY1Y2UzZThmYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzYjg0NDllZDhiN2VkMjY2NmE3MzBlNWExNDQyNzM5YTFkMTU3YzdjMWM4YWZhZjQwOGFjM2IzNGQ1YmI4MGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d6f6d60f54c430cb6f3798149faf650",
+      "statement": "`prepack` runs `build`, so `npm pack` always ships freshly compiled bytes rather than whatever is stale on disk.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L124-L127",
+          "version": "repo-lines-v1:sha256:c10598ff3ec744a674b8ac9323e4852e4174aebe75ae79d83b2450b829b2285c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U0N2NkNGI2YTU2YTM4M2Y5ZTkwMzRjMGY4NTYyNTI1MzM1ZjI4ZGZmOTlmY2U3NDdhNzEwZDAyODllYzE4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY3MmMzNGJiYjFmOGFmOWI0ZjI3ZTQyZjdjYTY4NjM0YThmZGM1ZDk2YTUxOTdkYThmNzNkMDZkM2I3NWQ3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjY1ZDhhM2FjNWJhOGUwYWZlZGY5NzczZDg0NTc2MjEzZDQwZDI3MTJkZTZlYTM1NzNmOGM2ODVlMjFlNzNlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA0MTAyYzc4OTUwNjkwODYwYjY5ZTFmNjIzZDE3ZGFhM2NlNDk4ZTQ3MGM1YTIwZTYyNjRmNzRlMjhhMDE1NSJ9"
+        },
+        {
+          "resource": "repo://scripts/verify-pack.mjs#L1-L16",
+          "version": "repo-lines-v1:sha256:8f6a3f4c631585464add4b611c15200022c23da6a1a02bf5d6868230eb75ec13:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OGJjMzI5OGQ3MGY0YzZjYzgwZWMxYTMyOGZiMjc5OTJhMTlhMWViZmNlOTIwNWVjNDZkNDNjMThiYmI1NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MzM2YzA3MjRlY2E3M2I0MTQ2OWJhMGQ5ZjNkMzZlZWIyODg5YmY5NDZjZjUxYjdiM2RjNDc4MTllOTZmN2MifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }

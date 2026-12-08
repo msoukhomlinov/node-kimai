@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c9456a453a6f346748f0f31a4be2e0a9a0a16ccf07543e4fcd1ee172fe0ed7ee",
+  "pageVersion": "sha256:dceccc64b618afe62953e003e5067f2df9979cbb73b7c0ad1dd7cdfe67c7d8cb",
   "claims": [
     {
       "id": "claim_cf02953928f64890b888004daf4c12c5",
@@ -15,10 +15,70 @@
           "version": "repo-lines-v1:sha256:4983180dac861412e8cc7a02741e6262994114fe0d76891a2c72ad7d2a00232c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA0ZDkxMzc1ZmQ3ODk5ZGIyMmJiZGFjYzRmMDYzOTM2ZDZiY2I4MWM0ZTJiN2VlNjk0NmQ0NmVhZDAwMzJiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVmZGIwMTk5OWVkZDNmNDBmZTczMmNhOGU1ZTgyMGQzMzFkOWJjMTY1OGU0MThmNTQ2ODQzMDgzMzhmZjc3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODkzZWIyNWQ4ZjgxMDZkODU2YWQxMGM2MTgyYmE4ZTcyZWRiMGEwNGM1OGQwOWM5Y2QxM2ExODIyZmQ0NmE1MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE4NTE0ZDA4YmY3MGNlYmQ1NTM5OGM0OGFkMDAxMzdmMzAyOWJmMDgyYzkyMzcwNTc5MWU1NzU4YmY4ZDQzYyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_541c3e9593b34e499cb54640aca20dbc",
+      "statement": "ApiClientOptions makes baseUrl and token required and transport and timeoutMs optional; when no transport is supplied the ApiClient constructor builds a FetchTransport, and trailing slashes on baseUrl are stripped before use.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L290-L332",
+          "version": "repo-lines-v1:sha256:309d807bb6fa67eb7c83d399c08334a0aff3098f960744684af8a4df433c4ef1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OWVlOTU5N2ZkNWJkOTU2OTY5NjdiOTE1ZmEyNTM3N2Q0ZmY1Y2ExOTNkNWU0OWYwZjIwODlhZDNmMmU5M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZmRiMDE5OTllZGQzZjQwZmU3MzJjYThlNWU4MjBkMzMxZDliYzE2NThlNDE4ZjU0Njg0MzA4MzM4ZmY3NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZTk3YTAwMzg0OTZiYTA1NzIxZTMwZTZkMmJhOTM0YTAyOGFlNDkyMWI0ODhlNDg3YmI3Njc2ZGY2ZWQ3NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhODUxNGQwOGJmNzBjZWJkNTUzOThjNDhhZDAwMTM3ZjMwMjliZjA4MmM5MjM3MDU3OTFlNTc1OGJmOGQ0M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_765c3578295346c2a5165701fc8ac6a6",
+      "statement": "Passing a non-positive or non-finite timeoutMs to the ApiClient constructor throws KimaiConfigError before any wire activity.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L324-L327",
+          "version": "repo-lines-v1:sha256:c5fee03ebc4616986a8ad0f86d55f58e245094d2495a523bb5c28fd843baf111:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzdmNzUzNGMwOTc2YzBkNmU0ODE5ZmVmN2ZhOGQ1YzZlMThkNzQwMjAxYmYxMGQ1NDQ5Y2ZkMDJjZjRkMjhlMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTllMTdjMTk5ZjUwYTI0OTI2M2Q0YjliOTk4MGVhNzAxNTIzNmViYjczMGUyYWZjNzExZTMzMzE0ZjBiZGFiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBjNGVkMmYxYjc1MTgxZmE0ODFmYzdmNTYzMzczNGQxODhlZDNmZTkwOGViN2Y4MDY5MDkyZjg2ZGQ3Njg0ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e385f90aebe241e8948ae51771a5e8e7",
+      "statement": "Every ApiClient verb (get, post, patch, delete) runs assertSafeRequestPath on the path before delegating to the transport, and combines the per-request timeout with any caller signal into the TransportRequest signal.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L349-L375",
+          "version": "repo-lines-v1:sha256:895f3b642b23281926f2a76db9f4da0083478a700c98e57ca01f0bb230bf1539:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZDgwZWY0M2Y5YmZiMDAyMTgyYzUwOTY2NDhmMDljMDhiNDkzMWMwODlhOTMzMjlmZDk2OGJlZDVmNDgwNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MWEyYWRlMTljMjQ5YzQxZGU0N2IyZTAwZGNmYjVhOTE3YmYxZmIwNDc3ODMwNGVjOTUzOWVmMGMwNzc5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3N2Q1Njk5YzI0NTRlNWFiNzZlZjU4ZGZlNjE1MmMzZWMzYzNhZGVmZWJjMDBkZTIwNzE5NmNjMWMxMTE5OTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlZGU3ZjM1MWI1N2E3MjYxODMzOWNmMDJlNjk4MzM5Y2FlNjczMzg2NzY0YmU2ZjYzOGYxYjlmZjNiMGYyMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d61a80f650e54e2d812c74cb693a80cf",
+      "statement": "The package root (src/index.ts) re-exports ApiClient, FetchTransport, the typed error classes including NotFoundError and KimaiConfigError, all resource client classes, and credential-shape guard helpers, so consumers can import everything needed for a quickstart from 'node-kimai'.",
+      "evidence": [
+        {
+          "resource": "repo://src/index.ts#L1-L51",
+          "version": "repo-lines-v1:sha256:f12029f2244499fe9628cf9ea79ec373f01c4fc94b3985b5d3b1f1d04cd3e310:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOTMzMGEyNTgwYzljMjBkYTc4Y2UzOTdiY2IyZThjZDM0ZTg4NTNkYzUyYjVlODNkM2U5YjgwZDEzNjBiMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YmI2YTI4MDljNzZkOTk1NjM2ZGQ5MzEzMTg2NjVlNTBjYzIxOWE3YTkwZDEzYzg2ZDBjZThlZTIwNmNmZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_414657edd1d44a838aa61ea203744b9d",
+      "statement": "package.json declares no runtime dependencies (only devDependencies and engines node >=24.0.0), so node-kimai ships with no third-party runtime requirements.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L134-L162",
+          "version": "repo-lines-v1:sha256:9a8a1e5319b7830db730b07ae792f7683e9fd130c58fe5db3645366f5fc81d2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMTQxN2VhYWEzOTE4NGE1MTVjMDBmMGMyODE3MmEzODkyOTY0OTMzZDUyNWI2OGQ5YmNkMzIxYTY5OGNjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ODMyYjIxZjYxYmMzY2EwYmU0MTUxNjk4M2YyOGUyZTFiMDRjYjlhNzUxMjY5ODBiMmRiZTUwN2MwOTc2ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZWI1OTkwYTk4ZTNjMjhjMDk2NzdmNDVlNTJkZmY0NWEwNzFkZWYwMjNjMzA2MjY0NTkzOTE5OWRiNzY2ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiYmU5ODI4ZmU4ZTY0OTRiMDNhNDE0ZWQ1NDFlNmQ1YzUzOWNiY2JjYTZjZTNkZTEyYTY5OTdjYTZkNzJlYzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfd3464ba9f44b42afb02baf39a8d29f",
+      "statement": "examples/quickstart.ts demonstrates the intended happy path end to end: construct ApiClient from env vars with placeholder fallbacks, ping and getVersion for a health check, listAll on activities and timesheets (timesheets filtered by begin), users.getMe, and a catch that distinguishes NotFoundError from the broader ApiError.",
+      "evidence": [
+        {
+          "resource": "repo://examples/quickstart.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:9422be4af45625bc003144f1bb0ae650b85222861d1882d0be2e4f7a02299c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZWVkZDNhYzExYTA0NzAxYzhmNzA4MGY4Y2NhZGNmMzQ1NGNlYzNkZjAyYmU3ZDkxMGZjM2U1NDhlZjcxM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNmY5Y2Y4NGNiYjUwNmM4MWMyMjM4MjIyZDdhNTYyMjU5MDYzNjY4ODY3ZTFhZGVjNjRhNmU0ZmRmOWNjZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }

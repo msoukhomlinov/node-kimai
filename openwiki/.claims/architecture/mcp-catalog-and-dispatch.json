@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f1ddc1fef4a6a0fb87ec69d3b7944a4824cc9175111b12f2f219dabef397030e",
+  "pageVersion": "sha256:8836229fbe685830c45d3ec727641c3a9cc41eca064269b7d03b51f0d8d0e196",
   "claims": [
     {
       "id": "claim_765c5ac3011d4fa7b7ef52d11b5a28c1",
@@ -68,17 +68,93 @@
     },
     {
       "id": "claim_129375a617ed476a8c03940d52dff2fd",
-      "statement": "The catalog build script writes the generated module and MCP_TOOL_CATALOG.json, and its --check mode fails when the generated file is stale or an operation is neither reachable nor refused.",
+      "statement": "The catalog build script writes the generated module and MCP_TOOL_CATALOG.json, and its --check mode fails when either artifact on disk is stale or when a reachability invariant breaks (e.g. a registry operation with no catalog row, a reachable operation neither exposed nor explained, or a reachable operation missing from its effect's dispatch enum).",
       "evidence": [
         {
-          "resource": "repo://scripts/build-tool-catalog.mjs#L1-L38",
-          "version": "repo-lines-v1:sha256:0d648aa517e84f1ca565de380a47a0ba70471005ccf050c4b25fe547a12d13d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1OWM0Nzg3MmI3MWYxMjU4OTk0Mjg5MjQ2NGU3NjRjMGRiMzUwYzIwYjcyMjI4NjQ1NjE1Y2MzNmUwYTA3MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYzMwOWEzMTk3ODU3NzRlMjBlM2RiMmUyZWIwZWIxZTgxYThlZWUzMmUxMjZhOWUzMDVmYjAyYjIzZTQyNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMDM5NGJkODNmOWZlNTJiYmM5Yzk3NzU3ODc0YjNiZjJmZmRiMTI2MmE4MTg4ODQ2MmUwNzkxMmQ0YmMyN2UifQ"
+          "resource": "repo://scripts/build-tool-catalog.mjs#L316-L336",
+          "version": "repo-lines-v1:sha256:79d07fbc10437c3acd4f766d493265eea5cd94b8d513a7d9b4c9ef1538b5a201:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZGExYTlhYTNlZmVkMTdhMmU0Y2FmZGNhYWE2OWM0ZmJmOWU0M2ZhN2NmMDJjNDQyYmFhMDEwYmM2Y2Q4ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZDA0YTQ5OTYyYmUwMDQ2OWQyMmIwYjE1MjhmMjBjM2RhZGM3MjI2ODJjOWYzOGExZTQxNmRiNGM4NWUyZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMTcwODNjYTgyOWEwYjBmNmRhMjQ1MDYzZjRjOTk4ZjhkNTk5MWRkMGY4ZDYyZDg2NDA2YjQ0NzY5ODkyZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZGRjZTgxMjkzOWFkN2VmODY1ODE5ZDI2ODM0ODBlNTk2MmQzMmFjZDA1ODc3Y2Q5MzBjNjNkMmFjN2YwMGIifQ"
+        },
+        {
+          "resource": "repo://scripts/build-tool-catalog.mjs#L514-L538",
+          "version": "repo-lines-v1:sha256:e9cb36c6a94f70cd722e8b63bc1877c39e0a21136c936c6b31ef281a1358c492:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiN2U0YzY5OWY2ZmZkYzMyN2ZlMmYzMjU5NTUyNmZiNzFmMjI5NGE5MTdlYzc5NjBjYTM0MzIxN2Y5ZjA0NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MjkwNmE4ZTQxMjhkMWMzOTE1NjBmZmIyYWNjMjQ0MjRhYjVmYmVmMTBhMmMwODI0ODA0MTA3ZWU2ZGQ0MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyODNkZWY0NjU0NTNlODU5OGE2ZjUxYzM2ZTM1ZWUwOWNjZTk3ZGNjOWNmMzYwOTI3NTY1YzY0YzRhYTU5MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ZTM3NjlmODI1ODJiMGFlYjFhZWZkNDVjMTQxYjU1MWY2MzU3OWVhODBlNGRkOGJmZmVmYjc0MGI1MjMyZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4c83d1cd55bb47d99bcda8bc736ea022",
+      "statement": "dispatchOperation takes the SDK's ApiClient as its DispatchClient (no host-supplied invoker), and its effect mismatch refusal names the dispatcher the operation belongs to via suggestedAction.",
+      "evidence": [
+        {
+          "resource": "repo://src/mcp/dispatch.ts#L26-L60",
+          "version": "repo-lines-v1:sha256:6da2f582d783ed85b66560ce6e2218048365af6663cf1c9fbfb184bfb45c6df9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZDRmZGRkY2FjMjIxNGNlYzJhNmUzM2YxZWJlN2EwODJlMTQyZDNmMzNkNTU3MzM3YjhjMTA5MTc5YzNiYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMTRiNWVjMjk5NmRiZjA5OTA3ZjlmYTE1NjY1MDk0YzY0ZTA5YTM5NzUyNDVjMGRhYmVjMmQxYmVlNDFmZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4b875fba4dc45cb8fe4093af5ed828f",
+      "statement": "The generated catalog module lives in src/ so tsup compiles it and it ships as the node-kimai/mcp subpath, re-exported through src/mcp/index.ts; the untrusted helpers ship as the standalone node-kimai/untrusted subpath.",
+      "evidence": [
+        {
+          "resource": "repo://package.json#L68-L88",
+          "version": "repo-lines-v1:sha256:08b450102b2e0de34bc7d82baae173230a47993dc7315d0a0e0c246c830753cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlN2NjMzYwN2Y3NzA0NDA1OWEzYWNhYmY0MjAyOWRlYjczZTJhNTQ4MDkzOTYzM2VlZDBlMDY3MzU5ZGE0YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmZjFmOTQ1MzIzZTMwNzcxYzg4OGY5MmE4ODU3ODUyYzFhNjFjNWVjODI1ZGMxOTNiZjAyYmRlNmEyZmY5MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMTJmYTk4ODAwZTE0ODk1N2Y0NTQ1MTZkNTAyZTdiNmMxNmQ3MjEyODAzNjk4MjUyNTgyMWFmN2VjMjFmOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YzNkYWYwMGFiMmJkMzllNjFhY2ZiZmRjNzQ1N2ZlMWUwY2YyZWU1OGYzNTI3MmJiZjE5ODg0N2E1NTA1YjQifQ"
+        },
+        {
+          "resource": "repo://src/mcp/index.ts#L1-L57",
+          "version": "repo-lines-v1:sha256:e7ed97f8b01d5e753d2100cbc67515dd9b671b07454b2150d6b09a71d98df20d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkODQ1MTRkY2E0M2FhYjhlZDQ1ZjNjYTg2MGI3YjRmNmVjYmY0ZDgwNDZjNzRjMTgxZjFmYTYwYWVmYTU1MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNDVkOWY2MGQ3Mzk2N2Y4M2ZmMjczYjg0Zjg1NzJkYzM1NDRjZmNkODAxMTdkOTQ3YThhYzUyYTIzZGFiNmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bee51f857d5940b4ae6844c89b7203af",
+      "statement": "The CORE profile is computed by the projection from the written CORE_RULE (R1-R5, R5 stating writes are not in the core), and scripts/check-mcp-surface.mjs asserts the generated module cannot drift from the projection.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-tool-catalog.mjs#L330-L336",
+          "version": "repo-lines-v1:sha256:c3426d95c4cde5b98ff48958bcf700d5659f6c830c38d23cfb7b98731b8ff860:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY4YTVlN2YyYjY0NmQ3MjU5Y2ExZDUzMTBkNDkzOTJkOTE2NWQyMGI0MmQ3NjQxNGRiMjcyNDk1MzEyZjQyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZkMDRhNDk5NjJiZTAwNDY5ZDIyYjBiMTUyOGYyMGMzZGFkYzcyMjY4MmM5ZjM4YTFlNDE2ZGI0Yzg1ZTJmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTEyMzg5OTUzOTFlYjM3MzlmOTk2MmY0NDQ5MzliZGM2NDQ2MzI5NWY1NmMzODgxZGM5NGJiNmU4YWQzMDNmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVkZGNlODEyOTM5YWQ3ZWY4NjU4MTlkMjY4MzQ4MGU1OTYyZDMyYWNkMDU4NzdjZDkzMGM2M2QyYWM3ZjAwYiJ9"
+        },
+        {
+          "resource": "repo://scripts/build-tool-catalog.mjs#L64-L84",
+          "version": "repo-lines-v1:sha256:7cd1b08137b36f79953b4cc03ed529bb1ee351170d9378726bbd28fbdb893839:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjNmQ3Y2YzYjAzNTQxZjY3ODk1OTJiMzk1YjUyYmYyZDVmOGI4MDQ5YjAwNzVmODY4MmY2NjdiNzQ4YmQyYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMzI3YzVhMTRhOGE0ZTg2NjMxNTRhZTM5OGI1ZDgwNmYzYTVmZGM4MmE2YjNiM2Q1OTE1ZDhlMjE5Y2Y5MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzNGY1M2E3Y2FjNTFjY2I2OTllYTc5NjY3YWQ4ZDY0ODY0MWQyZWIyZDZkOWFhYTYwODRlOWZmYWFiNmY0Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NDVjMzJjYjNmYmZmYTg0ZDIzOWM1OGVhODE3OWZjYjJlZDYxMjNkOTY0NDdlNGViMjkyOGJlMWFiZmViZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6024ccb499674997b67bc3be42fa26d6",
+      "statement": "INPUT_CONTRACTS are built from the registry's declared fields plus the vendored api-docs.json spec: a served vendor request body carries the vendor's field list and required set, and the build fails if a served contract omits a vendor-required write field; dry_run and confirm are tool-level arguments never part of the contract.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-tool-catalog.mjs#L363-L426",
+          "version": "repo-lines-v1:sha256:18af65c21cd1e5a2e5cfe09d23300632e69a0c9f97781a0b21577cad939409c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMjBlZmU4NjlkNWM4MzFlMzA4NTNlYjUzNWFmZmMxODNjNWU5ZGQwNDUzNTQ3YzU1ZmIwMDFjMWQwYjA5YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYWIyYWIyYWNmYTJlYWYxODUxNGY5ODYyMDVkZWIxZjZkNGIwMjM2NDYwMjE5ZGZiZmU1MzQxMWRiMmQ0Y2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NzA3NWNhMTJlODk4ZjVkYmNiOTExZWY2ZDcwZDFkMTc1YmNjZGQ2M2NhYWVlMjk3ODEyMzlmOTM0Yjc2ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNzQyNTg3Njk5ODU2NmQ4NTY3ZGUyMzAxZDA3MjdiM2UzNDdiNGM5NGNkYTM2Mjc5MzY1OTAyOWE1NmU0OWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e77b87fd1274e5485ff4b1f324becbe",
+      "statement": "REFUSALS is derived from the projection's binary/download exclusion rule (operations excluded as binary), which is why its only entry is invoices.download.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-tool-catalog.mjs#L284-L285",
+          "version": "repo-lines-v1:sha256:4542e14dc4362f43748f2e44e5705cf18c907726d0a8bf2cfdbad9d1ea7f12f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc1NDE1NGYxNDA2M2ZhYmU3YTU1NzA2ODk0MTNkZTYxZjkzNjRjMDZlMTcwOGQ0OTA2Yjc3ODVjODM1YWIzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZThlYTAxZGRlNjVjMjhmYzgxYjZkNWNmOGQ4ZDI2MjZjMTM3Yzc3MzVlNGY3NzE1Y2RiYWJkMjE3MTUyY2M1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmEyZmNjNTI1MTg4ZjQzNzhjZmZhOTFlOWExZWY2MzA3YTA5OTdkZTYwM2Q2NWY2OGVkZWM0MTYzZDQwNmQ2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQxMTIzMGE4YmJkMmNiYWFkY2VkN2JlYmM4YzcwM2M3MDQ0ZWZmYWZkMmRiNDVlMjExMzI0YWM0ZjgxZDkxNiJ9"
+        },
+        {
+          "resource": "repo://scripts/project-mcp-tools.mjs#L312-L316",
+          "version": "repo-lines-v1:sha256:9ca667eb4c69f8b1348ce0fe0de7ccd6a0edb53ea7d692314162cbb07f08b69c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RhNmFmZGVlOThlZmUzMjA0N2E5N2JiYmE0ZTc5MzhkYzJkNzBiYzA1Njc3MDI0NWU1YmZhOWUzNDIzYTU0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJhMWViZTdhYjAyMTkxYTA4YTkwNTk4NThkNTI0MTU4ODgwZWM3MzkyNDhhYWE5ZThmNzhhNWU5MTc0ZDUyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjljNGM4ZjE4NDQ0MWU1NjRiNTJhZjAyN2Y2ZDhkNWRiZmVkMzIzYzMwZjgwNGQ0ODUzNWY1MzliMzQzYjA5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmY5ZDAyYmZjNGYwOWM1MjBlN2FjYzY5NzMyMTRlMTdmMDVjMzFmOWFlMTJhMmFjNjY4OGM5YmRhNjg0ZTAxOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_35972056652242e4bd7178a40f32ed13",
+      "statement": "CONFIRM_REQUIRED_OPERATIONS contains every destructive operation plus every write the registry flags requiresApproval.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/build-tool-catalog.mjs#L430-L438",
+          "version": "repo-lines-v1:sha256:5862c2faf8359fca292cd130cd55c6c34b048ffcc47734aea2572e2f15bebfed:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI0OThkNzRhNDAwM2VkYmVkZDU2MTg1N2JlMTJjZGI1Y2VjZDBiYjA1NmExNTIyZDQzYjJmNGExNWRhYWQyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzFlMWRmNTQ2OTYzMzVkOTQ2M2Y0ZTk3ODI0ZTcyZGQ4YjljNzA0M2FhODhjMmE3MDg2NGUzM2Q3ZGUzYzBlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmU3NDI1ODc2OTk4NTY2ZDg1NjdkZTIzMDFkMDcyN2IzZTM0N2I0Yzk0Y2RhMzYyNzkzNjU5MDI5YTU2ZTQ5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTZlYmJmYzkxM2FiZjk3Y2ExZDI5MjMwMDRlZTYyOTIwNmIwY2U1MDE4OTU5YTYyNWI0MDVhNDQ0NWI0NzM3MSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }

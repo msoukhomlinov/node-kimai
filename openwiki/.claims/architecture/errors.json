@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:536a64bd4d8731e4a9e957c3e84c2d4336c8917e391dff837b156ca333e1b3bb",
+  "pageVersion": "sha256:f69b4225720969237ef7d8420a1b7f5c82962fd4fe6f1a883c603034ca37a84e",
   "claims": [
     {
       "id": "claim_1a4f403e9f56417c9583e2eb6269386b",
@@ -65,10 +65,94 @@
           "version": "repo-lines-v1:sha256:0eaefccd56a25b32d1768099dbb5d5dacb5121ee4225d262c031cf38feb470a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YzY5MTdlYTYzMjcxMzMxMzc0NDJiZDBiYjhkZjk0OWExYzVhN2VkNjRmZmIwYTIyNmE3NWFlZTFmNzM0OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1NTM4OTU5Njg4NjBkNmM4NWVhYzZiMTMwZGFhZDM4ZWEyNDlkMmJkOWQ5MmM1NmZlYWQ4MjExNDcwYmIzZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNGVkNjEzM2U2ZjY0ZjYwNzM4MDZkMDBkMjBjMmFkMWZjNjMyYjdjYjIyN2VkNGQ0ZjFiNmM1NzUzYjVmODAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_30187f56fbbd4fb7aa93a6983c6af951",
+      "statement": "isKimaiError in src/guards.ts is an instanceof ApiError check that narrows unknown to ApiError, making code, category, retryable, suggestedAction and httpStatus readable after the guard.",
+      "evidence": [
+        {
+          "resource": "repo://src/guards.ts#L12-L23",
+          "version": "repo-lines-v1:sha256:789ba4f406d61ad4ba551ebefd5dba61bca116f69121fefd96ad8cc1df7b5ab6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYzAwNzMzNTA0NjMxZDAxZDQwOTBkY2YzNTgwNWMzMWQ3YjM0M2NjNjJkZjFiMWYwMTIyNmE5MzZmNWFiODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNzJhNDM5Y2Y2MzZlNTU4ODk3ZWMzZjY4Y2RiOTc1MjQwYzg0MTM2OGRiYmE5OWVjOTMyNThkYzZlYjkyZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1Y2JkZTY0ZTYwYjQ0NWRmYWIyOGMxMDA5N2U4YjY5ODk3MWE1ZTFmZDg3MWViNTAyNzNmYjZhZGRiMTcyNjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a1833e7da9a4442af50611406933323",
+      "statement": "A request abort becomes a category timeout, code TIMEOUT, ApiError and a fetch failure with no response becomes category network, code NETWORK with the original error under data; both use status 0, are marked retryable, and carry the per-request correlationId.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L60-L107",
+          "version": "repo-lines-v1:sha256:3ce9494ef56573f072ed326644114ce08da452187dc46f636d9f91e503a09328:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMDI0OGE5OWFjYjFkZDA5ZjVhYjNiNjljNTE1ZjExMWFjZGEzYjFkMThmZTMxMTJiMWYwNzMzN2MyNGMyOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzhjZjExNWUyM2FmN2JiZWIxODVhYmNjZTlhOTBlOGQ2MmRiOGQzMWVhZjQ3YTI2NmQzNTczZjdiYWZkMjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e28356e4c8a4ec180070c51ad07a1cf",
+      "statement": "For a non-2xx response the transport raises createApiError with the status and body, fills vendorError from the error body, sets retryAfter from the Retry-After header via parseRetryAfter (accepting both delta-seconds and HTTP-date forms, clamped at zero), and prefers the body's message or title field for the error message.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L200-L229",
+          "version": "repo-lines-v1:sha256:5f292e37a1bced3abab021a8c5fa0483cc5c1790dfe73b6f922aa0b3c38f2b57:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZjU2ZGRiMGYxYTRjZDExMzhkZGVhNjM2MGE3YjE0OGIyZTk4NTUzMjdhZjc4NGQzMmEyZWRiNmJmMDg1ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOTVjZWQ0ZTEyZjUzNmRjNzQyYWU5M2YyNWI1YzQ3NGUwZDY3MzUyN2MzYTI3ODU4OWRkNjhkNWRmYzA4OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMzlhNTM2NGRiNjMyYzQ5ZWI5ZDFhYzg2ZThkODExM2YwNGYzZDUwN2E4Yjk5YzM5MTIwODkxMzAzM2QxODQifQ"
+        },
+        {
+          "resource": "repo://src/client.ts#L274-L287",
+          "version": "repo-lines-v1:sha256:6be26c2e2dd45c8f7da3f5ba11f1eadb2cc355c0ee50f8b9f0cfe815df1789fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0M2RjNGU3MzFlMWU0YjFmNTJhMjY3YTFhYWIxYjM1MDMxNDA1NTU0MTdjNjcyMGQyZjJmYmUxM2Y3MWIyZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNTgwZTk2NGY4M2E0NzNmNDNkNDQzODQ2Mjk0OWQ2OGI1NjAwZmRhNzg3ZjE2Mzc0NWQwMGRlODljYmYzNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNWZmMDA3MTM1ZjM1MzdmNjZhYzg4YmEwZDQwMmUwNTIxNjg0MDVlMTBkNTFkODUwYjBjNWIwMmY0MzEyZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_00f0fc5a45c14db99e219bb91be1cdf5",
+      "statement": "Every source file imports the errors module by the package's own name (the self-reference 'node-kimai/errors'), and tsup keeps that specifier external so each emitted bundle re-exports the single physical dist/errors module instead of inlining its own ApiError class; the vitest config aliases the self-reference to src/errors.ts in the test graph.",
+      "evidence": [
+        {
+          "resource": "repo://src/guards.ts#L12-L12",
+          "version": "repo-lines-v1:sha256:b1c00733504631d01d4090dcf35805c31d7b343cc62df1b1f01226a936f5ab88:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFjMDA3MzM1MDQ2MzFkMDFkNDA5MGRjZjM1ODA1YzMxZDdiMzQzY2M2MmRmMWIxZjAxMjI2YTkzNmY1YWI4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFjMDA3MzM1MDQ2MzFkMDFkNDA5MGRjZjM1ODA1YzMxZDdiMzQzY2M2MmRmMWIxZjAxMjI2YTkzNmY1YWI4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE3MmE0MzljZjYzNmU1NTg4OTdlYzNmNjhjZGI5NzUyNDBjODQxMzY4ZGJiYTk5ZWM5MzI1OGRjNmViOTJkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdmMTkxM2M0ODk4OGVjMjlmNjQ3M2FkMGNkNzFlOGFlNTM4ODQ4NmJkNDNmNTY3ZmY3NmZkYzNkNTYwNTUzMSJ9"
+        },
+        {
+          "resource": "repo://src/index.ts#L8-L20",
+          "version": "repo-lines-v1:sha256:89be10ec307aff312a29feb7679ccfe33afcf533ab9a33c702b87f97dba6833e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYWE0MTNjN2NjYTcxM2ZiMTk4NjIxYTBlZTZjNzI1ODA5MmYwYjU0OTAyMDhlZDNlNTM0MzRmYThiMTI1OGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMWQ1Zjg2NWFiYTM4NTg0NjA5YzMxOTVkNjA0NWJkMmZjZjlkNDU5MjQwZDkzMzhkMmE5NDAxNjE0NzNmOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZWViOGFmNTZiMTI4ZmFjMjNhMzg2YWIzNGNmYTI1YjUwMzAxNGU4MmI1MjIxNDM0YmQ3NzU0MWRjNjUyYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5ZDkxYzkxYTY0ODQ0ZWMwMmRhMWVjNjAzODk3N2JjYjU3ZjZhN2FhMDkzNzVmZGIwY2FiY2ZhNGExNTJmYTgifQ"
+        },
+        {
+          "resource": "repo://tsup.config.ts#L16-L25",
+          "version": "repo-lines-v1:sha256:0a9fd954f7d06703c24585e31b905b7e2be014646508027a1e154a786ca90932:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWU0OWM5ODhjNjQ0ZTUwMWJiYmIwOWNiNTQ1OWExMWFkMGIyNTBhZjE1NDcyMmYzMThmMDMxN2M2NGRmYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NDhkZjRlN2YzMGU1N2UwYzA2MDQ2MjdlMDUxNThiYmJjZjdjNGIwNTQ5MWY1ODY0ZTU5NmQ1YzZjZmE0ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NzM3MzFmYTNiNGVjOWQzMDc4MjBlZmYxMTk4MjY2ZmEyYzM5NjAzNGVkNzkzMGMwZWYzNjMzNzRhM2JiZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1ZjY2ODk0MTZhYjVlYjZmM2VkOGE4YjdjNDI4NTg0YTgyMzBiOGEwMTAwODQxNmQxNmM0NDViMTM4NTIyYjAifQ"
+        },
+        {
+          "resource": "repo://vitest.config.ts#L8-L17",
+          "version": "repo-lines-v1:sha256:e82e2cfdadfe43dfc7cc258647210cee81320b2917a103b5aa91ae92e2d465cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZWY5OWM3NjgyYzQxYjNkOWM1NGM3ZjM4Yjk4NDYzMjRkNzhjYzBmZjZiNDI2MWJhYTM1ODk1ZDljMTczZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MzZkZjdhNWEzYWFmMTgwY2ZmZDFkNjVjNjQ2ZWY2YWVhMzUyY2MyNzc3NDY4NjE5OWNkOGZiM2U4OTljN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3ZGZhNWFlODAyZTYyNThhNjI2MmE1MTI5YzIxOGE4ODAyY2FjN2Q5MDM1YjZjYWFlNDZhNzA3ODEyY2MzYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmZDRhYTRiZWQ5ZDQ3YTIzYjdhMjc2YzVjYmJmZjk1ZTBmZmM3ZmI2ZWU1OGFhNDg4N2M3MTQ3YWRjOGY1ZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef0eb11900ed4b64bacf53340564e62d",
+      "statement": "The invoke layer raises KimaiConfigError with the codes in REFUSAL_CODES: INVALID_INPUT maps to CONFIG_ERROR, and UNKNOWN_OPERATION, UNREACHABLE_OPERATION and DISPATCHER_EFFECT are used directly; DISPATCHER_EFFECT is also raised by the MCP effect dispatcher in src/mcp/dispatch.ts.",
+      "evidence": [
+        {
+          "resource": "repo://src/mcp/dispatch.ts#L53-L57",
+          "version": "repo-lines-v1:sha256:5c8dcea143160a81d4e4da21506ec5bad267c72d793fd27def573bd977d1f168:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM2MWFiN2E0YTZmNDkzZDA5Yjc2MDM4ODQxODEwZGJmNmVmODVkMzMwYmY0MjNiNjViNTkzZGRmMTFmMzljNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYzNWUzZTFkMDliZDNkMjM5YWQxNzNkNTNiNDE2MDE4ZjRhZWVlNzE4ZGJhMjdkZjQ0ZTYxMGMzZGZlNDVlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjFjZjRlNDAwY2Q5NTU2MGE0ODFkZTkwZjYwNmM0MzZmNjcwYWZhZDI5MGE1ZjNiNDFhNzc1NjQ4NzQ5Y2JmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjA4YTExOTYzYmU0NzZiODI3MDIzZmE2NzkwNDQzZDI3MzhjODUxMWE3NDJhNTUxODY0MjI3MTRlYmZhMjA3ZCJ9"
+        },
+        {
+          "resource": "repo://src/operations/invoke.ts#L140-L145",
+          "version": "repo-lines-v1:sha256:c074acd1fa5a283c251eafdd0d47418cf06531ab33486312603c7051b8b0a09e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYzZDBlZWM0OTYyMjg0N2IyMTllZThlODI0MDY4ODRjZmYwYzhjZjAyNGM0NGMzNmU0YTg4YzJhYWJhZDE0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJiMWVjNWE0MWE4ODRkZTY2OGY0YzQ3ZTIxNWU0ZTA3N2ZiNzg2Yjg1YTU0Mjk2MDk4YjUyOWUxYzQ2YTk5OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmEyYmY0ODAyNTUzZmZiZTZlM2NkOWE5ODFhN2RjZjQyMzY4MTU3NmU1M2U3NjUwMGMxODE3ZTgyZmVkMzMwZSJ9"
+        },
+        {
+          "resource": "repo://src/operations/invoke.ts#L80-L94",
+          "version": "repo-lines-v1:sha256:bc8276baf61fa56fc931003c090f6b36012c563e33550e9fcfc971f107efe1b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YzY0OTRkNDc4MGMzMDg0OWY4OTliYjlmODkyM2Y0OGIwYzU2YTdmMTc1OTVhYzFkM2NjMTU4MjRlOTY0N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4NmM3MTBiMzI2ZWY4OGViZTJhYWNhMmZmNWE4YzNkYWE3ZTNmNDc5NWU2MjY3OTMxNjExODAzNzQ4YTQxM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0ZWI3MmM0MGY3YWE5YTYxMTkwZThiZWU3N2U2NmIzMWQxZjc2YjgzYTQ5Y2YzN2Y3YzcyMGE1YWM4ZTYyNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33de7a9e32764348939db21ebc131027",
+      "statement": "The path guards in src/guards.ts (pathId, pathToken, assertSafeRequestPath) throw KimaiConfigError before any request is built when an identifier or path is not safe.",
+      "evidence": [
+        {
+          "resource": "repo://src/guards.ts#L114-L152",
+          "version": "repo-lines-v1:sha256:c9da13aa187ab18d4dad7edfd5702e32cfea2874ece0afd14e2f9fa649e6b9dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YTcwNzdmYmJjZTI1Y2QxNjcxN2I4YzIyYmYwZDk2MzllZTMzYjk1ODBmYWIxYTFhZmQyNWIyZWY1ZTYxNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }

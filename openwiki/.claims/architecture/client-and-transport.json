@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d64675c424cd078a999d878bf8297bbaba85afa34bb12a35d6ff121cd569839b",
+  "pageVersion": "sha256:40c793ab0f7cd94eeba091671347a3c8c1132d89226cf71f282f728508cf8e1f",
   "claims": [
     {
       "id": "claim_3cbeb89b0afa4e83a5f5077fd24afc80",
@@ -65,10 +65,90 @@
           "version": "repo-lines-v1:sha256:d2b21cdc343743e315cbfcf746a3747de419e986138e44cdcbd2457f8baf60e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNDE2Yjc4M2U4YjI2MTYzNTc4NmRkOWFiYjE3YTYzYjUwODMzNjkwNmUwMzAzMzQ3OTc2NTcxMzE3Zjc1OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2YjMyNzhlYzg2NTgyZDg5YjkxZjNkNDkwNjFmY2U2OTc5OTJlNjk2N2UxZTNiYjVlNjU4ZTgyNzYxMGUzMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmYTFkMmYxNDBjYzg1ODZiOGFiNDk1ZTk4MGNkZDljZjZkZTI0ZjM3Y2JjNGY5YzlkM2ZkZjQwZjg5NzQ2MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NWRkNDM3ODQ2MDgxOTVmNzNjYWIyMzYwMDVlYTZlYWExNjE0ODA2ZDBiOTBiNTVkMjM2ZDgwNDNkN2ViMTkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_d9ee922f1c604bfbb0d930ad29d2bed9",
+      "statement": "transportFailure distinguishes deadline expiry from caller abort by the abort reason: a TimeoutError reason (set explicitly by composeSignal's deadline) yields the \"timed out\" message, while a caller-forwarded reason yields the \"aborted\" message; both are category timeout with code TIMEOUT.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L409-L437",
+          "version": "repo-lines-v1:sha256:5fbef52c988e40cbc4ef7d39cc19d13a12e0fd3d2fc7c238eb2fa9e97505088b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MzM5M2VjOTk5YmZmZDQwZjUyNzE3ZmIxYTA2NGY0ZjUwOGRkYzA2YTE2YzljYjYwZmI4MDA2ZWFkOGM0MDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZWZiNTYwZmE4M2I5MTM5OTQ3NzI3MzRhOWE4MjU0ZWY4MDk2MzQ0NDQxM2JiOTI5YzllYzc1NWYwYzdkODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://src/client.ts#L71-L102",
+          "version": "repo-lines-v1:sha256:062edb6ae420cbf14c78cb8f4a7ebcc6daa663911a1e87cc819918981d452634:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYzRiZWFjMTA4NGQ0ZjU5Zjc4ZTk4MWJkOWNhMTUwOTc1NjIyNjBmMGFhMTc3YjZkYTlkMjY1NjI5YzYyMzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MGYyOTlhMTFkODZmMzFlZjhmZjFkMjg4ZjFlMzgwM2JlYjc3MmU4MDg5NmY4ZGYxNGVlOWI2NmZjNmU3MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MDM3YjE3MzYyMzVlNzM0YzdlYjg1NjExNGNlZjg0NDViNDc2YmE4ZDhkYmM2MGY1OTVkNzBmMTEwZjJiN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxNDhhMTdlZjgwOWYxM2JkMTA5MzM3ZTYxZmFhYTk4NDNkNThlZjJkMDU4ZjE1YTUyMTQ1ZGQ2M2Y5OTgwYzgifQ"
+        },
+        {
+          "resource": "repo://test/client-timeout.test.ts#L326-L349",
+          "version": "repo-lines-v1:sha256:5cde4781a0c71d4bd0ea28a538ae6fd6f7dff43353df48e6c9ce854dfa450d81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkY2MwZThhYTEwMWVlYmEzMWYzMmJjNDYxMGQ3N2Y0YjBlYTExOTY2ZmRiOThkYzgzYWNjNGI1MDVmODQ2N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhYzQ3MTdmZWY1NjQxNjA2MmNmNDA4ZDc0MTMyOTM0MTc2MTNlNmY0MTU0ZDA5YzU0MzFhYTIzYzBmYzEzY2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmOWM3NjFlYjRhZjI2NmFkMzliNDA1Y2Y2NGQ2MjVkYTMwOWFhMTUxMzVhYzkxNjJhNDQ0NDViYjFiYjhhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5NThjYzA2OGNlMjU3NDYyYTc0NWI5OTI1YTQ4OWU3NmRmZmY1MjE2MzE2MTEyMTgxODI5NGQ4YWM0YjhkNGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5cc47583d1644efbbc1367ec70b1388",
+      "statement": "The NETWORK error text embeds the innermost message of the fetch failure chain: rootCauseMessage walks the Error.cause chain with a seen-set against cycles and reports the deepest non-empty message (e.g. 'connect ECONNREFUSED' from an undici cause).",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L126-L139",
+          "version": "repo-lines-v1:sha256:dce282be900291b21ff7add06b54e7267f7004bd826e507b247ad6adc79d3c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNTI4OWUzZTY0YjgxZDFlY2U2MzhlMjdmYjhlYzVhYjI4M2I3MmYwNjNkNDcyNGExYzQ4NzAwYzJiYTE5MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiNDQ2ZjQyNDBmZmExMjVhMzM5NDA3YzJlNWEyYThlNmZkZmQzNzJhNWYzMTE1ODNiYWQ3YjU0YTJjMDkwZDAifQ"
+        },
+        {
+          "resource": "repo://test/client-timeout.test.ts#L149-L195",
+          "version": "repo-lines-v1:sha256:f20cbc6ddd158b5ab96a6089a30ff27820377a1f20b0bcd772966fbef119288a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZmQwY2QxNDk0NzA5NGIzMTk5NjZlMDc3NmIwMDU4MGViZDNmMWJmNDIyOTg2NzUxZjMyYzdlMDc5NTRjMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NDhmZTkxNGZiMWNkMDA2ZGRiZGI2MGE4ZWU3YzUxNGEyZTQyNTM2NTBiZjM5NGQwMzg5YzI4YWMwZmFkMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MjYxN2NjMTgzMGUyODRiZDY0MmY2ZjM0YzAxMWE1MGRkODFmMTJkMjkzYTQzNjM1ZjNlNmYyYmY0MDdmMjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a2cfd6c25434bdca06efdccd7b7bade",
+      "statement": "FetchTransport guards the response body-reading phase like the fetch call: a mid-body abort becomes the same typed timeout error, while non-abort body-consumption failures (e.g. a malformed body) pass through unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L253-L277",
+          "version": "repo-lines-v1:sha256:1a9f461a7c5f29e45653faa73faf2dd5999a48d8a11e54bde8981becdc12893b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzZDg5MTAxNjNmMmExM2Q2MDUyNTkwNjNmNjhhZDNiMGMzMzcxZGJjNWEyMGZjNTQ0OTkwZGIxNzE0OWYzYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NWQwOTkyOGRlNGU3YmY0ZDVjN2E0YTJlYmZkNzI1OTJkZmRhY2MyNzZiMGE2OTAyNzA1YmI1NmQ4NzRiMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MWFhYWY4ZWU2NTAwNWY3OTQ5MTAyODEwZDcwYzNhMTkwYjRkODM3YWIyNzYzZjZlMTA1ZjllZjUzY2YzYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4YzI1NTU1NTc3ODgwZmZhNmU1MTM5OGJjZDNiZWM0ZDQyMGQyMzFmYTc0ZWVlMzI3YjUwY2U0NDg4YjM2MjUifQ"
+        },
+        {
+          "resource": "repo://test/client-timeout.test.ts#L85-L110",
+          "version": "repo-lines-v1:sha256:58639ed20523e1b6c2bd48ffec0875bdcd79cc6c76de6d01cc46a7c73c4c226f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOWE4ZDFlMWYwMDgyYzM0MjI5ODMyZmU1MmQ1NWJiMjE3Yzg4ZWFhZjA4N2IyOWU1NzJlZjEzMTYzNGNkMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwYzIyMDczMDhjMjRjMjZhZDg0NjMwN2Y5ZGJlMmE3YjRhZjFiY2NkMWJiZjc1ZDRkNTkxYzA0NzI0NjJiNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyOTQzZjQ2NmE1NTRkMzQ4ZTlkNjU1NjhmZjgwOWY1NzY2YjRmYmZjYzBiY2U4NjU4NWQ2YTkyMGQyYzdkM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c1c6f890a5d4f3f88607789ad90b4c0",
+      "statement": "parseRetryAfter accepts both RFC 9110 Retry-After forms — delta-seconds and HTTP-date — floors to whole seconds clamped at 0, and returns undefined for a missing or unparseable value.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L279-L291",
+          "version": "repo-lines-v1:sha256:5362ab1e7467981c7065a8714415b5fc2191b5e10743665244c85d7de01e2fb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZGZmM2NjYThkM2RlNDJlOGM5ODRiMjEzNzFmMTFlNjlkMzE3NmMzMjRjZjRhYzE1MThhMTgyNjQ0MTJjZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MTE4NTQzMTU4Yzk4YmYyNThhNWE3NjVlNTNmOWViOWE0YTc4YzVhOWQ4OTZlOTg3NzlmNDhjYjZlNGY0YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3ZDZhYzViMzE2NTEzYmI0ZDUzNzg3NzU3ZDUzNDliMGM2NTY0ZWYxNDllYjM2ZWQ4YWVhYjk1ZTE3ZWJhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MTg1ZjlkZWRiNGNjOGY2NmI0ZjliMDBjNTkwNTJkZGNiYzI0NTk5NzkxNGRhNjEzZjE1NTg4ZDBkZDJhYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbd700e4a5bd4ee39b4805e8986fdca4",
+      "statement": "When no timeoutMs and no signal are configured, ApiClient passes no AbortSignal to fetch, so requests run indefinitely (back-compatible default).",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L410-L416",
+          "version": "repo-lines-v1:sha256:b486d6aa61590b7344e5e6584d0454a36f9884f308a7a70b0636eef03f8ddc03:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE0YmUxNWVmMGE5ODdiNDg0MTBjZmZiY2Y0ZDYyMjVjOTZjNWE4OWExNGY0N2VjOTgyZTU2M2E4MGE3ZTM0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY0OWM0ZjM0YmFjYjVlMWU5ZDI2YmFkNTBkZGU4ZDY2MjhlMTk1OGRmZDFhYWEzNTlkMzVlMDk3MWUxY2JjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2QzODAwM2I0ZjU1N2EyNTQ0NzUwN2U2ODQwOGRiZmU2MWI4MDE4YTM3ZWQxYmQ4ZmQ4ZjEyNDY0ZDgwYTRhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRmNzE3OTA1ZTg2MWNlYmExMTYwOWJkOTYwMzE3YjQ1YWY3NjRmOTBmMTk5NzI5OGRkN2FkNWU4YjQ0MWFmMSJ9"
+        },
+        {
+          "resource": "repo://test/client-timeout.test.ts#L197-L208",
+          "version": "repo-lines-v1:sha256:86f4899e0be0bedc0c3360c080f9379e84af5230e48b7ee727f174a6ed4fb101:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiNjRlNDkzNDMyYTc0Mzg3NzQwNWQyYzE0MGE1MWFkNmY3ZDc1OTJiZjliZTE0MTg4MDYwMzIwODJjNTJhZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZWZlMGYzYjkwM2YzMGZiMDA1OWIxZTljODdhNzNiNWVlMDBjZjQ1MjZjZjkyYzdmMzM5YWMxM2JmNDVjMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE0ZTM5ODA5YzRjMWFhNmNhYjJiYTllYWRiYjllNzZhMDVjOWQwNThjOGNjZjBlMTA2N2EwZDJjOWJlYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8bc6f11d6d8f4642856e010a13a0b5a3",
+      "statement": "test/request-paths.test.ts proves the path guards run before any wire activity: malformed identifiers reject with KimaiConfigError for representative resource-client methods and invokeOperation without calling the transport, and FetchTransport rejects malformed paths without calling fetch; it also pins base-sub-path URL building across trailing-slash variants.",
+      "evidence": [
+        {
+          "resource": "repo://test/request-paths.test.ts#L42-L138",
+          "version": "repo-lines-v1:sha256:f8035a5a6f11bd6d1a6f285d5999f4af8659e7c17dafe755922c4a96b462514f:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzNiNDlhZDI2MzExYWI3MDhjZTE3ZTQyYzliMTFiYzQyZTQxNGQxMmZjYmY5NjliZTg3MzY3MDliMDMwZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NDkyODNjNTQyMDZiOTIwMjVjZjVjMjdhNmE0YWYxNzIxMWFjOGViOThjN2EwYzgzN2FjZmNhZDlmZTU4MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }

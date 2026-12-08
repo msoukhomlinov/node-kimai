@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c0c5fc42cf8813d0f860cbf95a6be55a524e611dc3fa21d0ad4e2f997aba1204",
+  "pageVersion": "sha256:26072afd55966bfded801b7ca3f4d48b09f208089aca7f05d201660f5dd07d8d",
   "claims": [
     {
       "id": "claim_1c1244106263412098158651149d05ff",
@@ -89,10 +89,190 @@
           "version": "repo-lines-v1:sha256:4f5cd51ccdb2c020096289b32275c56e6d4e978ebfbf892e472d9dba69c97baa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMTgyODkzMzIzMmQ2NGQ0ZWFjMjJkOGQ0ODU2ZjBkZDZmZGZlMzYzMWU4YjlmMjJkZjQ3NmQ4ZDljZmFmMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMmJhMmQ1NjZmMTBmZTBiMWYyZjgzYzkxZmQ1YzEyNjllZTg5MWMxNjAzYTgwMjI4YzE4MTUwMDI0NmI4ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_ac18c9e562604c2fa51692acc463a004",
+      "statement": "ApiClient's constructor instantiates every resource client and exposes it as a readonly property; TimesheetClient.list/listPages/listAll all resolve their plan through pagePlan (pageParams plus the user=all default) and delegate to the shared paging generators in src/resources/paging.ts.",
+      "evidence": [
+        {
+          "resource": "repo://src/client.ts#L303-L346",
+          "version": "repo-lines-v1:sha256:c177f261d4064b8f0c364bf3612a2fb14f28f8e2a96ded128af55df3fa891772:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMjAwMmQwYWJjYjc3MGI5NDg1NWE0ZTkzYmM3YmE3ZDA3MTE4YjAwOGUzMTIxYTk3OWE4NzRkZjQyNjU1YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NWE1MjM4YzNkOWYwZGVhYWNhZGQ3NmZlNGUyZDc2NzUyN2NmZWZjYjE5NzExMjgwZGY2MmE4ZjY4OGVkNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzODIwYTA0NzMyZTE4ZjNjY2YyY2M4YzM1ZDI3MWJkYmJkNjAxMzhmMzM0OTI4YmQzOTdjOGRjMjg3YTY2NzgifQ"
+        },
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L142-L176",
+          "version": "repo-lines-v1:sha256:a9699c8f3beeb00adfdeb6c6538075359aae677d1a010926705ed31b801a5579:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjZTI4ZjRhMmRhMjgzYmRmYzIzODhmNDcwMTZkMzI1MDhlYTQ4YjhkOGI5Yzc4YjVlZjE0NDUzMTRjY2Y5NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwOWZlMWJkMDU2YTJkMWNkNDQ4N2EzOGFlNGYwMmYzODc2NTkwZDE3OGFlYTBlNzkzNTQwYzBlNTQzZTNlNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a347b42806c54f768ca4aa942a41826d",
+      "statement": "Resources the Kimai API does not paginate (activities, customers, projects, tags, teams, users) expose a list() that wraps their listAll in streamOnce, so they send no page or size parameters.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/ActivityClient.ts#L139-L140",
+          "version": "repo-lines-v1:sha256:7037a902c953972e9c5fed54c6f502cfa8e492b5d2b8350997aae93ba3d6a148:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRkZWI5YTRjZjJmM2UwZDA5NzdjMDgzNmE0OTZkODg2ZGRlNWJlYTA0NjQ0MjQ2YzhjMjI5YmJjMThhZTlmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmY2QwN2QzNTY0MWM2ODhmZDJkNDFjNTBlMzdlMzljYjFhYjM0Y2M1Nzk1MzI1MjdlZTJiYTgwM2EyYTI2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDYzNDFmMzBiYWI4OTAyNTRjNGQ2MTg2ODA1MTM4YTE2NzYyMjIzMzllMDRmOGRlMThlY2I5Yjg3NTE0NzMwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQxOTdiYWE3NmE1ZDU1M2JmNDA5YTVhZjY5ODJkMDg4NTIzYjkyODJjZmYwYTFiOGJjNGQ4OTBiNjk2ZGVmYyJ9"
+        },
+        {
+          "resource": "repo://src/resources/CustomerClient.ts#L197-L198",
+          "version": "repo-lines-v1:sha256:eb38cfe189dee4d42fe1c045d6c4ebd5a97f95da41ffd981193261b07c8de1a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JhNTdiYmIyYWU1ZDJmMjFhOGExMGE0MjU0ZTAwZWI3NDlkYTNhNDY3YTQ4OWFmNmM0Y2ZiMWE0NDZiNGE3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmY2QwN2QzNTY0MWM2ODhmZDJkNDFjNTBlMzdlMzljYjFhYjM0Y2M1Nzk1MzI1MjdlZTJiYTgwM2EyYTI2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI5ZWE1NTBmZTEzYjQ0MjY3YWM4ZDE1MDc5OGJlOWE0MGVlMzQ4ZjUxOWNmYjUyNzYyYmUxNDFkNjJhMWM0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGIwODg5ZWVhYmRmMDk2MmVkMWNlNWM0MzdmZGEzNzZhNmU4NzY1YjEwYzdhMDExOWYyNGVhYzdjZmFlYjI4YSJ9"
+        },
+        {
+          "resource": "repo://src/resources/ProjectClient.ts#L217-L218",
+          "version": "repo-lines-v1:sha256:8310a3bac61c4aab8ab771f101a79fe6031ed7bb5646bd1573355f20fe778363:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgyMjJkZjM2Y2U0ODcwMDdmNTA2MDcxNjE0MTY2N2YyNDY5OThiOGE4M2FjMTliMWE0Yzk3NDRhMDk4YTk5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmY2QwN2QzNTY0MWM2ODhmZDJkNDFjNTBlMzdlMzljYjFhYjM0Y2M1Nzk1MzI1MjdlZTJiYTgwM2EyYTI2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJlODZmY2RkOGViOGUwMDM5YzRiYjY2NjZkZjVmMWY2NGI4MTNiZTRjZTdjNDBlMjMzZmJmOWRkMTYzMzMwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg0NzRiZWVlMjllOGUxOWFjNzJiZDQ1N2U0YzJhNDE0ODljYzlhZDEyN2M4ZGRhOTkyNjgzZGIyZjVmMTUxMyJ9"
+        },
+        {
+          "resource": "repo://src/resources/TagClient.ts#L121-L122",
+          "version": "repo-lines-v1:sha256:54fc4d5e088a3325d9780eb223808b71b9f6be84fa8dd68a717648d681402c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBhNDU4NTY3NmUwNWI1M2M3ODczZGIyNmRlZWY2OGFmMmM0MGUwYzljY2RlZjZjMTdmMDNmOTFhMDRjMDlmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTRlYzZiMjA2MWNjN2M4OTczYmJiMTE2ZWZjMzQyNWQzNWZkMzllNjJkNmY3NDgwMWMzNWM2YTE3Y2ExMWQ2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRjMTk3MDY1MjdiNjIxZDVlMDAzOTlkZGI4YWQ3ZGNhMzRjMzFiN2JlMDY5YTllMDM4MTBhYzdhMGNhYjlkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VkYjI0ZWZmNjE3NjAxZjA4ZjM4ZTg2MmI0MjIwZDU1NTJlZjQ5ZmI5Y2YxYjkwMmIwN2Q0NTkyN2ViZTU1NiJ9"
+        },
+        {
+          "resource": "repo://src/resources/TeamClient.ts#L106-L107",
+          "version": "repo-lines-v1:sha256:629cf7a1470076d4d42aab73f597634bd671d8be25ab6f6556fecf3045c3c555:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzZmNzg3YWUzMDE5ZjMzOGU2ODk5NTkzYWM1MzhhMjc1ZGQ1NmVhZTcyMmExZGViYjRiNDYzYTA5ZDgzYmRmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmY2QwN2QzNTY0MWM2ODhmZDJkNDFjNTBlMzdlMzljYjFhYjM0Y2M1Nzk1MzI1MjdlZTJiYTgwM2EyYTI2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA5YjI0NmJiYTcyZjgwMDQ5OTgzMWIyNTQ4MzE0ZjVhNjgzYWExZmYyODVjYTFjYTU5ZTU2NjQxYmMzYTA0NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY4OThiOTNjODYwNTI4MTBkODExOWM5OGUwY2Y5OGMwNDBmNTdkYWI4N2VmNmNlNTZiYWVmNTI0ZjIyNTRiYyJ9"
+        },
+        {
+          "resource": "repo://src/resources/UserClient.ts#L149-L150",
+          "version": "repo-lines-v1:sha256:b326ef7ecf3e19666703948d8ef98e27b40142bb07bc74ebe0c6be3dc55e616f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FhYjUzNjUwNWJkMDAzMDlmYmFiYWE5ZTI5MzJhOWRiOGU1MmMwYTQxN2M1MzA5MTZlMDJhYWE1M2MyNjA0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhmY2QwN2QzNTY0MWM2ODhmZDJkNDFjNTBlMzdlMzljYjFhYjM0Y2M1Nzk1MzI1MjdlZTJiYTgwM2EyYTI2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdkMWVkZTk5ZDI2ZjMxNDRhZGRkM2FhMGYwOTMzNmQxOGJiNTg0NzFkZDEyMjVlODM5NGViMWM0ZDk3OGNiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDA0ZWQ3YmYyNTVhYzRmODMyODY5MjI3OWY2ZWRkOTcyNWMzY2ZjNDQ3OTI1NjEzMTI3MGVkYzE2NTNkMTIwOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_334f3ae9cd764310bd1c42b645d9d2ed",
+      "statement": "Every TimesheetClient mutation is overloaded so that { dryRun: true } short-circuits before any client verb call and returns a mutationDryRun envelope; the delete dry run marks impact.reversible false and the restart dry run likewise, while update's dry run carries the DRY_RUN_WARNING_NO_DIFF warning.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L186-L268",
+          "version": "repo-lines-v1:sha256:03e2780f1af82e6ff65cae69e6b7939b6a34b877b21c51f4d3cec4d93fca00b8:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzJmNDBiYjJmOGJiZmM3NWFkNTlhODMxZmRmNTNhNzZiOGUyMzZlYjk3ZmQ2OTYzMGVlM2Q5NzFlMzM1MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2NmMzZmM2YzdiZDlhMDYzYjI0YTU0NzJiOTEwM2JhMmYyNTZjMGNjNmVlYTQ0YTUwMmQ3MzExYjdiZTVlMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZWU3MThhZTNlOGJiZGZhZmI5ZGM1YzdlNGJhNzdiNWNhOTA4OWIyYzJmNzJiZTA1M2MzMDVjYTVmZTMzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NTFhOGJlMTZjZjI5NTdhOTY2YzAzNGRmNjBhYjJkMWViNTJmZTJiNDk3ZDUwZDE3ZGNhODY2ZDBlOGI1ZDUifQ"
+        },
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L228-L241",
+          "version": "repo-lines-v1:sha256:332fbe991168bea2cc09a845ecef8506d65301f8ee8b06fe585f3b8aaabe3464:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNjVjNzMxNmQ2NTljMmM2Zjk0OGZiYjQ5YTc0N2JkYTQ2OTUzNmU5OWQ4YzdmNjJjOGVjYTE0MDE5YTg1ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiOGU0ZDVhNTgzZDM0MDQzZWFlNzk3NzUzNjExYjEyNDU1NmQxMzg3ZjNiZTRhOGMwZjdlODRjNzdlM2VkZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkOGQ2N2I1MTNkZjVkYmFmZGJmOTc2ZWY3NzAzYmRiY2Q2MmFmZTZhY2FiM2U2NDNmZjc3M2YxYjg3ODhkZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzOGU2Nzc4Yzg3MjZjODEyMmM1NDU4NGFjY2U4ODFmMmQ0MGM5MTk4MDMzNTEwYzY2ZWI4YTM2ZGQ0YWQ2OGMifQ"
+        },
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L340-L360",
+          "version": "repo-lines-v1:sha256:489cfa06fdf0a1cb1364222a10d46b81b1cb7beeb4e9d3af0570584fd0c34b54:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyNGZiZjEyNTEwODFhZTAwNGI3ZDFmMDc0YTc1YzVmOTJmM2Y5Nzk0ZGFjZmIzMGM0NWQxODY5OTc5MDQ0MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhOWY3ZGY0MzlhNGNhZjkxOWU4OGQ0ZWQ5N2I3N2Q2YWMxNTY4YTk0MDUxNmU4M2NmYTE3OTAxOWVhY2MyNzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmYjU4MjQ5ODIyYmZlZTNmNTNiZDM5Yzk1ZGRhNGFlODY5NzEyZGMzNzc2Mzc2Mzc0MzJjM2MwZTgxMzczNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MzU4MGY2ZjgyMWIzN2ZlNTlhMWEyNWM1MjMwNmE0M2QyYTIzNTE2M2MxNjU5NjdkOTgyZDIxNGUxNGM0ZTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5981b888bba4c48916d6a61137e5647",
+      "statement": "resolve dispatches on the identifier kind: a number, a bare numeric string or { id } take resolveByIdentifier (direct GET, miss throws NOT_FOUND), while a non-empty non-numeric string or { begin } takes resolveByBegin (one server-filtered read); an empty string, a null/non-object, or an object with neither a numeric id nor a string begin throws KimaiConfigError naming the accepted identifier kinds.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L40-L42",
+          "version": "repo-lines-v1:sha256:78bc3e5e1d66422605d7fc8b00a81e12f05fcbf1891a58007e58c9048d11b7f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NhMTc1MzBmMmE1YTc1MmQ1NDY2MDEyY2I2NDE4YzViOGNhOTUxNmQ0NzY3MWExODRmNGNhMTFjZDAyYTIyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjAyN2JmY2M2ODNiMTgxZTBjZTc3ZjU2MWZmMTU0YmM4YjMzNDIyNTVhZTE0YTI3MzE0NTEzNjAwZGMyNzhkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDg1MDcwZmNkODA2Y2Y3Y2M4MDgxZjc0ZjM4NDQ2NTQyN2Q0NDgzYWU0MjNhOGQxMTNmNjhkYTAzOTM3MWI4YyJ9"
+        },
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L529-L551",
+          "version": "repo-lines-v1:sha256:677cdb1cd2e9ec956e0b7cec0cda8507a4b26c9c35cd39d6a0bbcf2e5ccab3cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YTA4OTExYzU0ODc4OGZkZjM3ZTVkODFhMjg0YmU0YTExNmI0MTcyNzc5ZmE0MDZmZTgxODIzN2RlOTUyMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1OWI2MTU1NTMwMGYxNzY1MmMzOWJlMDQ2N2ZmMjNjMDMzMjI3NmMzODI5NzFiYmNkODlmYTU1Yjg0OWJlMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZDIwNjBjOGNhYTcyOGZiYzI0ZDBhM2E0YmE0NzMxYmY4ZTczZDVjMWZiNmUxZjA5NTg1NWQ1N2IzMzNiYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ZjQ5MjgzNGQ4YzRmY2MxODUyYWYxNjlhYWQ4MGM1YTU1NGY2NzBlMDQ3YzM0MTZlOTQxZTE0YTY5Nzk2ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_345a78fad6d04a6d990fde2d3d99c704",
+      "statement": "resolveByBegin issues a single GET /api/timesheets with query { begin, user: 'all', size: 500 }; when more than one record matches it throws ResolutionError.ambiguous carrying the matched numeric ids as resourceIds and operation 'timesheets.resolve'.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L553-L577",
+          "version": "repo-lines-v1:sha256:86030fe014643cd28f016270d18bc6046ffdfb2abe1c451305e7d7e16ff41816:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZmQxY2E0YTU1ZjBiZWExMjcxOGZiYzVjNTFlODY0OWJiYzNlY2VmYjMzZjMxZjZjOWFmMTg5NDgxZDczYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZDVkZjFhOGFmNzcxYjllNmYxNWM2ZTQwOTFjN2NkODFhODFlYTIxN2Q2YTkxMjc4ZWQ0YWEwMDA1MjNlMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://test/resources/timesheet.test.ts#L799-L813",
+          "version": "repo-lines-v1:sha256:6831403256ff67b3634a403aada7a82084e528b2d4e71f0c3d86a4ab2f319674:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwM2ExNjM4NmJmMzY3ZTI2MTBiZDYwN2U4ZTZjNGM1NjVjMDllZDFlYjZmYjk3NTIwMWM4OWJiNTI0NTAyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyYTVhZjQ5NmZkYWU0NjA5OTg1NDdiMTU0YjYzMGQ5MTQ3Y2VhMmQ3ZjNhZDQ1NzM4MDJhNzNhYWMxOTliNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NDAyOGZkZmU2NzE5MWYwMTQzNmY4MmZlNDRjNjExODEwMTRmNmM3NjE5ZWVjY2JlYmQwNWY2NjFjOTcyYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bede0a2801f436882062476d646e239",
+      "statement": "projectResolution composes the helper output shapes: a null value stays null (or value: null inside the wrapper), expand: true swaps the TimesheetSummary for the full record, and resolutionDetails: true wraps the outcome in the Resolution shape with resolutionCost, scanned and scanTruncated.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L82-L97",
+          "version": "repo-lines-v1:sha256:dfb9ee17733bff788535e19834bc0d8f40ff070c685bb04d1ead3944e1e8be0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZGU4YTVhZjcxOTFmZGI0ZmIwMWIzNjI1Yzg4OTRhZTNlOTMxYWQwYjhjOTJiMGI4ZTYyMTUyYjg1Y2ZjMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZTBkZDJjMTRjODgxYmFkYTcwODU4N2NmY2JhNWU3M2Y3ZGQzN2E1N2NiMzY4MDEzNDk0NzUzNzBjYTU3MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5YTk0NGMxZTQ5YjM2YjI4ZDhhZDFlNTdhYWQwNzRkNmY5MDBhOTJmNDcxNDgyOTJlZDMwZGRhMThmYzcxYjEifQ"
+        },
+        {
+          "resource": "repo://src/types/common.ts#L116-L127",
+          "version": "repo-lines-v1:sha256:44efad7a2f4e238e482f35a45318d7ee4f7a442cacd309229fe8a9c3b0f4bf91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1OGVmYjFlYzY4Zjg5OGQyOTllMGU4MWUxMWE0MzY4NjI2OTk3M2NkNmRkMTlkZDFmZTJiMDNlNGM2NDQxYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MGVjYjhiMDFkNjk2Y2IzYmI0YTY0MmE5YzZlZjUzZThiODFjNzM5MTNiNTBlZjMzMDEwNTEwMjBlMzc5OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MTZmNTYzYjJjYjZiMDhhMDdiMzQzN2QyYmFiMWE5ZWExN2RlODQzOTliNzE0MDBhYmM2MGNhYWY1MjBhNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MmM5OTNhYWVkYTk5MGRhODZiNGRjNmNmZTRlZTRjZGY1MmZlNTUwMThkZTMxMjIxY2MxYzk5NmNlNDE0NDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6467eee60e4f4fb395ec686fcefd3bec",
+      "statement": "TimesheetClient.search validates limit through helperLimit before any request (a limit above 100, zero or non-integer throws KimaiConfigError with zero wire calls), sends the limit as the size query parameter with user=all when no user filter is given, and slices the returned rows to the limit.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L466-L480",
+          "version": "repo-lines-v1:sha256:c36b42f21fbd42ba08b985d94a7b81da44b3796d534170822f4a01445f0b6d62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MWQ5YjEyNTI2Y2E3ODJjOTkzYTY4NzM0NzdhOWQ4OTg3MzVjMjU1NDI0NzgxZTU2ZTJmZmNkM2UzMTcwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMmYyOTViMjkwNjI5ZTVkYzJkMDg2Y2FiNTEwYjQ5ZmNkNjExYTk3NjM1MjU0MTM4ODU2MWUxNDY2MWM4MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ODEyYjAwNzlhODdkZDQ0N2JmYTE2OTNhMjAzZDJmMTg1MjA2OGQyNDE5YWQwYWU3NTRkYmMxMzkyMWE0ZjEifQ"
+        },
+        {
+          "resource": "repo://test/resources/timesheet.test.ts#L928-L941",
+          "version": "repo-lines-v1:sha256:6b3fc8ca768afbf285eb93062e8666ba6fa73345175d1f920ac5fec8a991a311:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ODk1YjYxNTc3MmQxYjdmOGIyMGZhNjhmZjYwMTBiNDY4ODViMDNhZDQyMzEyNTI5ZGY3N2E3MjRmNmUyNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YmE4OWRiZjg0ZWJiZDA5NTg2ODExZGEyMGIwNjljYzliNTQ4NWE3NTgzN2E1YzRjNjI0ODg2MWJjZGU4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhZTg4Y2U5OWYzM2YxZjJhMmJjOTNiOGM5NTc5OGNiYWVjZmFkNGY5Nzg3YThlZTU1ZWZhNzVkMWMzNTQxMTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dee9ea29522e4b19a599a83119658937",
+      "statement": "getContext first fetches the timesheet, then fetches user, activity and project only when the record carries numeric references (otherwise Promise.resolve(null)), awaits the three together, and finally fetches the customer only when the project carries a numeric customer id; absent references come back as null with no extra request.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L498-L517",
+          "version": "repo-lines-v1:sha256:87792ad245e588b8beb1e86d4c946bc1bbc2b598cfe6a3a304df1862a4aebce6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0N2YyZTAwOTFjMTg3NjA1ODJkYjM4NjkzNTU0M2RiZDg1MTlmNjYzMjVmYzQ0MGUxYTRmMGJiOGU1Zjg2NzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1Mzc2Y2Y3MDVjNDE2OGVmOTEyZWQxNTFmNjY4OTNlMDRjODYyYWUwMDAzYjUxY2UwODg4YTk1OTcwYTBiYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NzRhZWE3MmEwYWI3NDIzMWE5NGIwOGUzY2JlNDViZGE1Njg4MWI2YzQ5YzYzMjFjZmQ5OWIyZjUyMjI0YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExOWQyOWJjNDM2Nzg5NjgzOTdjMzkxMjZkNGZjZWQ5MzQxMGE4Mzc2OTliNWUzNDcwMTkyZGI4MTJhMTMwZDkifQ"
+        },
+        {
+          "resource": "repo://test/resources/timesheet.test.ts#L979-L1002",
+          "version": "repo-lines-v1:sha256:62c2f6201d2968ff996f1209eca8bfada09cbc1d30772e523369c6ac16b913fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MzE5NGM0ZmVlNzhiYmFkODlkZGNmZmZhOGY5NzhlMjg3M2M4NWY5ODNlYTIyNjFjOThkYmRmZmVlN2NiYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZjM0NjllNTY3M2ZkYjhjMTRiNjkxMzZkNjU1MGUwYWJkMzAyNjMzYjdlMjNhYmNmZWEyNzMwNmZjYmI5ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYmEwMzM0YmZhNzc4YzVmOWY5MTY3MDY2NmM3MWNjMjU3MzJmNWM5Y2YzMDg5YTI0NjY0NTRjYjA0MTk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5ODBmYjM4NmI0NGRhZDcyNTIwN2EzOWZiMTExZTJjMDFjODUwOGIxMGYxNGQ3MGQ4NmE0NDBhOGY3ZDFlYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d2d9cfc6e534330b5fe219b0c5afe79",
+      "statement": "getActive is caller-scoped: it calls GET /api/timesheets/active with no user parameter, so it answers only the API key's own running timesheets; a per-user question must use list or search with the user filter plus active: true.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/TimesheetClient.ts#L303-L312",
+          "version": "repo-lines-v1:sha256:ae716fceb19c604a332b91efeb84a68bf27bb3932a02316403d428cfdc31a4c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNzExMjdmN2Y1ZjE3MTdiOTZlN2U5NzY5MGE3ZDE4MWE1MDcyMzdmY2FkMTg4NDBiYmIwOTM0MDIyYTkyMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1YzZmMzEwNGJmYjRkODM4ZjE0N2YxOGE2MjdhOTllYzBjZGUwOTE0MzhmMWZiNDU3ZmUyMGQzMjhmYmRhNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWFjYjJhZmU4MTdjMGI0NjI2MDYxOTAxMjRmYzI0NWU5ODY5NmRkOTZiMzA2OTM0NzdjMmYwZTdiZjZmZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2JlM2I2NmExMzQwMzA1MmZiM2M0OGI2MTJiOTQxYmYyYzcyMDRhMmE1YWIyNGQ5MzEwMWQ3OGNiZTljNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e6354c8fad240d18da8ec91805f1a4e",
+      "statement": "ActionsClient.getActions validates resource against the closed list activity/customer/project/timesheet and throws KimaiConfigError with an explicit 'No request was issued' message before building the path with pathId and pathToken.",
+      "evidence": [
+        {
+          "resource": "repo://src/resources/ActionsClient.ts#L14-L28",
+          "version": "repo-lines-v1:sha256:08c11793025097b54fe679405f7effd421c80039c5e234cf5fb3d552308f8e3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MWNlMDM4NTNjMTQ2NDkxYTA5YTZmMTNlZjU4MDE3NzE5NzY5N2FmN2U5ZjYwYjRkYTY2YjU2MDcxODE5ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTQyMDhjZDZmZmI4YzRhMzU0N2IyZjU0YWRhMTk5NzhjM2YzNjVlNzhmOTUwMmVmNTE0NWNkZDJhYTg1NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkYTEyNWM0Mzg4Y2VmYmU0ZGZkMzcwMjUzYzU2OGU0YWM0MTgwZjRiNWEwMmRiZTU1NGIxZjI2YzEyOGZiOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNzM5YTA2YzFjYmIxMjQ0ZTMzNjNkMzhiY2Y5ZmE1MGNlODRmZWQzOTljMjE5M2EzYzdmMDhkNTk5MThiMmEifQ"
+        },
+        {
+          "resource": "repo://test/resources/actions.test.ts#L27-L36",
+          "version": "repo-lines-v1:sha256:f9a366a3873320ee477e009ae01ba7abfd7e08fe605130e5ca5a3b118534729c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkOThkZmUwZTIyYzY2Yjg0OGQ1ZWMwMTY5NmMyMzVjNGIyOTE2MjZmMzU1ZmUxMGNiMjllMDQwZjZjMzkzYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2FmMTEwMWM5N2I3YzJmNTI1NDA3ODJlNjM0Y2M0NDQwZjBlOTcwMzQxZTUyZjk3NTIzMTFkNzhiN2Q3ZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNjUxNzMxNmMwZGU0NjZlY2Y1MzljZGQyZmNlYWZlNmQ4MjIwMTQ4N2M0NzlhZDlhZTNjYTQ4YzAxNTUxOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4YjEzZjYyMGIxODg5MmVlY2FjMDAzYTY5NDdhNmI5YTNmZWJjNTEyOTQ4NmQ0ZmRiNGZkYmEwZmZiMTVlN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1a1160e71164cd0a093cfcc0e6b9850",
+      "statement": "The invoke layer refuses streaming list/listPages operations with a request-free CONFIG_ERROR (via isStreamingOperation and the isAsyncIterable backstop), pointing the caller at the resource's search operation or listAll as the bounded alternative.",
+      "evidence": [
+        {
+          "resource": "repo://src/operations/invoke.ts#L349-L400",
+          "version": "repo-lines-v1:sha256:ba929984033f94d87ab4616c84d0cfe620f087003a9531c768040b80ec12c616:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4MDA1MjAxMjcwNzdhMzYwNzhjNGU1NjIyYzE2ZDQ1MGM4MDE2MjAwY2M0ZDYxZmQ2NzlmODFkMzkwYWMxYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZTI2YmZlN2M5NjI2MzA4MGUyOTFlODYzZjhlOGYzOGRhMzE1ZjJhN2JjYjRiNDM3N2M2MDE4ZWVhM2FjOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMmJmNDgwMjU1M2ZmYmU2ZTNjZDlhOTgxYTdkY2Y0MjM2ODE1NzZlNTNlNzY1MDBjMTgxN2U4MmZlZDMzMGUifQ"
+        },
+        {
+          "resource": "repo://src/operations/invoke.ts#L577-L577",
+          "version": "repo-lines-v1:sha256:af5135c905943fbf0e885ba856c67a9bcb87829d1cc182817d5b3ef25c799cee:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY1MTM1YzkwNTk0M2ZiZjBlODg1YmE4NTZjNjdhOWJjYjg3ODI5ZDFjYzE4MjgxN2Q1YjNlZjI1Yzc5OWNlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWY1MTM1YzkwNTk0M2ZiZjBlODg1YmE4NTZjNjdhOWJjYjg3ODI5ZDFjYzE4MjgxN2Q1YjNlZjI1Yzc5OWNlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTlmZWM1MDljYzM0NGEyZTI2YjMyMDEwYzgxN2VlOTQxNGVmYzE2ZGIxZjlmMDMwYWY1MGIwN2YzYjI0MmRlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdlODZlNjZlNmM5OWE1ZTIzOTYyNzQzNmYzNTgwMmI3MjdjZjA4NDkxMDJjN2Y1MzFmY2Y3OGE2YTc3Mzc2NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b615e620d5e46e9be0af08cab0ec4fb",
+      "statement": "Focused tests in test/resources/timesheet.test.ts pin the resolve contract: the server-filter read sends query { begin, user: 'all', size: 500 }, zero hits resolve to null with an honest Resolution wrapper, ambiguity throws RESOLUTION_AMBIGUOUS with candidate ids and the suggested action to retry with one of them, and a numeric-string identifier that misses throws NOT_FOUND rather than returning null.",
+      "evidence": [
+        {
+          "resource": "repo://test/resources/timesheet.test.ts#L768-L860",
+          "version": "repo-lines-v1:sha256:44f96d895ff299d7e409b0de6fe86e83fc4a820cd32bc3b36734da4b1b43cde3:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmQxZDgxN2FjODE4YzI2NjIyNGVlZGJkZDU3ZTY1NzhmNjdiMzFjYmFjMzk0ZjVkNjc2NmQ0YjZhMmY3ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MDFhZDhlYTFjODhhYmQxMzc2YmY5ZTE0Zjk0MjEwYTBhZmEwYjExMzA0NjI5OGFlNjYxYmVmMjcyNzZlZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNjQ4YmMyYWEyODlkNmM2YzcwZmQ2ZjIxMmY1OGQwMDU5YmYzMjUzMWU0YTQ1M2RlNzc2NjMyOTZmZDE1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0MThiMTk0Y2YyZmRiNTM4NGFjNWE1NGU0ZWY3ZDM5MmE0ZDhiZGQwNDA1ODVhODI3YTY0MDRjODBhNjEwYzcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-17T00:59:56.546Z"
+    "at": "2026-12-08T16:10:40.660Z"
   }
 }
